@@ -1,16 +1,19 @@
-from io import BytesIO
+from base64 import b64encode
+from html import escape
 import logging
 import time
 from uuid import uuid4
 
 import streamlit as st
+import streamlit.components.v1 as components
 from streamlit.logger import get_logger
 from langgraph.types import Command
-from PIL import Image, ImageOps
+from PIL.Image import DecompressionBombError
 
-from maintidoc.corpus import DATA, DOCUMENT, EQUIPMENT
+from maintidoc.corpus import DATA, DOCUMENT, EQUIPMENT, normalize_photo
 from maintidoc.access import identify
 from maintidoc.maintenance import Maintenance
+from maintidoc.permissions import permissions
 from maintidoc.retrieval import Index
 from maintidoc.workflow import build_workflow
 
@@ -24,31 +27,37 @@ def resources(_index_factory):
     return _index_factory(), Maintenance()
 
 
-def normalize_photo(upload):
-    with Image.open(upload) as image:
-        if image.width * image.height > 24_000_000:
-            raise ValueError("La photo dépasse 24 mégapixels.")
-        image = ImageOps.exif_transpose(image).convert("RGB")
-        image.thumbnail((1280, 1280))
-        output = BytesIO()
-        image.save(output, format="JPEG", quality=88)
-        return output.getvalue()
-
-
 account, role = identify()
 if not (DATA / "active-index.json").exists():
     st.info("Le manuel doit être indexé avant la première recherche.")
     st.code("python -m maintidoc.retrieval", language="powershell")
     st.stop()
 
-index, maintenance = resources(globals().get("index_factory", Index))
+try:
+    index, maintenance = resources(globals().get("index_factory", Index))
+    role, documents = permissions(account, role)
+except (OSError, ValueError, RuntimeError):
+    st.error("Le stockage documentaire ou la configuration des comptes est indisponible.")
+    st.stop()
 session = st.session_state
-if "actor" not in session:
+if session.get("account_owner") != account:
+    session.account_owner = account
     session.actor = f"{account}/{uuid4().hex}"
     session.graph = build_workflow(index, maintenance)
     session.config = None
     session.result = {}
     session.pending = False
+
+if ((session.pending and role != "technician")
+        or not index.current(session.result.get("evidence", []), documents)
+        or session.get("previous_documents", documents) != documents):
+    if session.config:
+        session.graph.checkpointer.delete_thread(session.config["configurable"]["thread_id"])
+    session.config = None
+    session.result = {}
+    session.pending = False
+    st.warning("Les accès ou la révision du document ont changé. Relancez la recherche.")
+session.previous_documents = documents
 
 main, sources = st.columns([3, 2], gap="large")
 with main:
@@ -66,8 +75,8 @@ with main:
         else:
             try:
                 photo = normalize_photo(upload) if upload else None
-            except (OSError, ValueError, Image.DecompressionBombError) as error:
-                st.error(f"Photo illisible. {error}")
+            except (OSError, ValueError, DecompressionBombError):
+                st.error("Photo illisible ou trop volumineuse.")
             else:
                 config = {"configurable": {"thread_id": uuid4().hex}, "recursion_limit": 14}
                 try:
@@ -77,14 +86,14 @@ with main:
                             "question": question.strip(), "photo": photo, "actor": session.actor,
                             "equipment_id": EQUIPMENT, "ticket_requested": prepare, "role": role,
                         }, config)
-                except (OSError, ValueError, RuntimeError, ImportError) as error:
-                    st.error(f"Recherche indisponible. {error}")
+                except (OSError, ValueError, RuntimeError, ImportError, ExceptionGroup):
+                    st.error("Recherche indisponible. Vérifiez Qdrant, l’index et les modèles de recherche.")
                     session.graph.checkpointer.delete_thread(config["configurable"]["thread_id"])
                 else:
                     get_logger("maintidoc.audit").log(
-                        logging.INFO, "search role=%s elapsed_ms=%d sources=%d draft=%s",
+                        logging.INFO, "search role=%s elapsed_ms=%d sources=%d draft=%s vision=%s",
                         role, (time.monotonic()-started)*1000, len(result.get("evidence", [])),
-                        bool(result.get("draft")))
+                        bool(result.get("draft")), result.get("generation_result", "not_run"))
                     if session.config:
                         session.graph.checkpointer.delete_thread(
                             session.config["configurable"]["thread_id"])
@@ -99,6 +108,8 @@ with main:
         st.subheader("Réponse")
         if result.get("response_note"):
             st.info(result["response_note"])
+        for status in result.get("statuses", []):
+            st.warning(status)
         answer = result.get("answer", {})
         for claim in answer.get("claims", []):
             st.text(f'[{claim["source"]}] {claim["statement"]}')
@@ -109,16 +120,17 @@ with main:
 
         mcp = result.get("tool_result", {})
         if "get_equipment_history" in mcp:
-            with st.expander("Historique des interventions", expanded=True):
+            with st.expander("Historique des interventions simulées", expanded=True):
                 for item in mcp["get_equipment_history"]["history"]:
                     st.text(f'{item["incident"]} · {item["date"]} · {item["asset"]}')
                     st.caption(item["observation"])
         if "get_open_tickets" in mcp:
-            with st.expander("Tickets ouverts", expanded=True):
+            with st.expander("Tickets ouverts (simulation)", expanded=True):
                 tickets = mcp["get_open_tickets"]["tickets"]
                 if tickets:
                     for ticket in tickets:
                         st.text(f'{ticket["title"]} · {ticket["ticket_id"][:8]}')
+                        st.text(ticket["description"])
                 else:
                     st.caption("Aucun ticket ouvert.")
 
@@ -137,8 +149,14 @@ with main:
                 try:
                     session.result = session.graph.invoke(None if retry else Command(resume=accepted),
                                                           session.config)
-                except (RuntimeError, OSError, TimeoutError, ExceptionGroup) as error:
-                    st.error(f"Création indisponible. {error}")
+                except PermissionError:
+                    session.graph.checkpointer.delete_thread(session.config["configurable"]["thread_id"])
+                    session.result = {}
+                    session.config = None
+                    session.pending = False
+                    st.error("Approbation invalide ou expirée. Préparez un nouveau brouillon.")
+                except (RuntimeError, OSError, TimeoutError, ValueError, ExceptionGroup):
+                    st.error("Création indisponible. Vérifiez le service de maintenance avant de réessayer.")
                 else:
                     session.pending = False
                     st.rerun()
@@ -153,17 +171,35 @@ with sources:
     cited = {claim["source"] for claim in session.result.get("answer", {}).get("claims", [])}
     if not evidence:
         st.caption(f"Les extraits du manuel {DOCUMENT} apparaîtront ici.")
+    downloads = {}
     for number, row in enumerate(evidence, 1):
+        if not index.current([row], documents):
+            continue
         with st.expander(f'[{number}] {row["element_id"]} · p. {row["page"]}',
                          expanded=number in cited or (not cited and number == 1)):
-            st.caption(f'{row["document_id"]} · révision {row["revision"]}')
+            st.caption(f'{row["document_id"]} · révision {row["revision"]} · {row["kind"]} · {row["filename"]}')
+            st.caption(f'Empreinte SHA-256 {row["sha256"]}')
             if row.get("image"):
-                st.image(str(index.image_path(row)))
+                try:
+                    encoded = b64encode(index.image_path(row, documents).read_bytes()).decode("ascii")
+                    label = escape(row["element_id"], quote=True)
+                    st.html(f'<img alt="{label}" src="data:image/png;base64,{encoded}" style="width:100%">')
+                except OSError:
+                    st.warning("Figure indisponible.")
             st.text(row["text"])
             for claim in session.result.get("answer", {}).get("claims", []):
                 if claim["source"] == number and claim["quote"] != claim["statement"]:
                     st.caption(f'Citation vérifiée — « {claim["quote"]} »')
-    if evidence:
-        path = DATA / "assets" / evidence[0]["generation"] / "source.pdf"
-        st.download_button("Télécharger le manuel source", path.read_bytes(),
-                           file_name=evidence[0]["filename"], mime="application/pdf")
+            downloads.setdefault(row["document_id"], row)
+    for document_id, row in downloads.items():
+        if st.button(f"Préparer le PDF {document_id}"):
+            try:
+                source = index.source_path(row, documents).read_bytes()
+            except OSError:
+                st.warning("PDF source indisponible.")
+            else:
+                # Deliver protected bytes to this session without a shared media URL.
+                filename = escape(row["filename"], quote=True)
+                encoded = b64encode(source).decode("ascii")
+                components.html(f'<a download="{filename}" href="data:application/pdf;base64,{encoded}">'
+                                f'Télécharger {filename}</a>', height=35)

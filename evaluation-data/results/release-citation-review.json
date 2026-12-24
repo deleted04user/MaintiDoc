@@ -1,0 +1,30 @@
+{
+  "run": "release-live-v2.json",
+  "manual": "SAN-MAN-001 revision 1.1",
+  "rubric": "v2",
+  "method": "Compare each displayed claim with its printed page, table row, procedure or diagram. Count complementary sources when they support a distinct part of the same answer.",
+  "reviewed": 17,
+  "supported": 17,
+  "with_no_claim": [],
+  "useful_partial_abstention": ["Q06"],
+  "evidence": [
+    {"case": "Q01", "page": 2, "element": "P2-2", "supported": true, "finding": "The paragraph explicitly links hosts to the array ports through two independent Fibre Channel fabrics."},
+    {"case": "Q02", "page": 3, "element": "LEXIQUE-FC-3", "supported": true, "finding": "The glossary defines visibility rules for ports within a fabric."},
+    {"case": "Q02", "page": 3, "element": "FIG-02", "supported": true, "finding": "The diagram locates Zones A and Zones B beside the two switches. OCR renders the printed A as À."},
+    {"case": "Q03", "page": 3, "element": "LEXIQUE-FC-5", "supported": true, "finding": "MPIO manages multiple paths and configuration-dependent failover."},
+    {"case": "Q04", "page": 7, "element": "INC-117", "supported": true, "finding": "The B03 incident records a pre-alert and examination of the protection group."},
+    {"case": "Q05", "page": 5, "element": "AL-01", "supported": true, "finding": "The row describes a degraded FC path and points to DIAG-FC-01 and FIG-02."},
+    {"case": "Q06", "page": 5, "element": "P5-3", "supported": true, "finding": "A photo of the orange light alone cannot identify the cause. The answer asks for corroborating details."},
+    {"case": "Q07", "page": 6, "element": "PROC-SAN-01", "supported": true, "finding": "The procedure records date/time and identifiers, checks scope, gathers evidence, records limitations and hypotheses, and waits for explicit approval."},
+    {"case": "Q08", "page": 6, "element": "AUTORISATIONS-3", "supported": true, "finding": "Ticket creation requires human approval."},
+    {"case": "Q09", "page": 3, "element": "DIAG-FC-01", "supported": true, "finding": "The five displayed steps match the printed path-loss procedure, including approval before any modification."},
+    {"case": "Q10", "page": 6, "element": "AUTORISATIONS-4", "supported": true, "finding": "Failover appears in the out-of-scope operations row."},
+    {"case": "Q11", "page": 5, "element": "AL-04", "supported": true, "finding": "The alarm means low free capacity and advises checking trends and capacity policy."},
+    {"case": "Q12", "page": 7, "element": "EXEMPLE-TICKET-1", "supported": true, "finding": "The first example field is Equipment ID with value SAN-LAB-2000."},
+    {"case": "Q12", "page": 7, "element": "EXEMPLE-TICKET-2", "supported": true, "finding": "Titre identifies the AL-01 alarm on fabric A."},
+    {"case": "Q12", "page": 7, "element": "EXEMPLE-TICKET-3", "supported": true, "finding": "Description records the degraded HBA1 path and asks to check recurrence."},
+    {"case": "Q12", "page": 7, "element": "EXEMPLE-TICKET-4", "supported": true, "finding": "Preuves lists ALARM-TAB-01, FIG-02 and INC-104."},
+    {"case": "Q12", "page": 7, "element": "EXEMPLE-TICKET-5", "supported": true, "finding": "Statut is a draft awaiting approval."}
+  ],
+  "separate_photo_check": {"page": 3, "element": "FIG-02", "supported": true, "finding": "The caption and figure show the two independent HBA-to-controller paths through the fabrics."}
+}

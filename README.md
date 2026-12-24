@@ -1,65 +1,115 @@
 # MaintiDoc
 
-Prototype Streamlit de diagnostic documentaire pour le simulateur SAN-LAB 2000. Le [cadrage](data/Projet_IA_Generative_Multimodale_V2.pdf) décrit le projet. Le [manuel SAN](data/Manuel_Maintenance_SAN_Projet_Integrateur.pdf) fournit le corpus, les cinq schémas et les quatre interventions fictives.
+MaintiDoc is a French-language maintenance assistant for the fictional SAN-LAB 2000 simulator. It searches text, tables and figures, presents page-level evidence, reads simulated maintenance records, and creates a ticket after a technician approves the displayed draft. The [project brief](data/Projet_IA_Generative_Multimodale_V2.pdf) and [SAN manual](data/Manuel_Maintenance_SAN_Projet_Integrateur.pdf) are included.
 
-## Démarrer sous Windows
+## Start on Windows
 
-Prévoir Python 3.12 ou 3.13, Tesseract avec les langues `fra` et `eng`, Ollama en cours d’exécution et plusieurs gigaoctets libres pour les dépendances et les modèles. L’indexation et la première recherche téléchargent les modèles FastEmbed.
+Install Python 3.13, Tesseract with `fra` and `eng`, and Ollama. Allow several GB of free storage for Python dependencies and model caches. Use a PowerShell session from the repository root without an existing MaintiDoc account or Qdrant override.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+python --version
+$validation = Join-Path (Get-Location).Path (Join-Path '.maintidoc' ('release-check-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+python -m venv (Join-Path $validation '.venv')
+$python = Join-Path $validation '.venv/Scripts/python.exe'
+$env:MAINTIDOC_DATA = Join-Path $validation 'data'
+& $python -m pip install -r requirements.txt
+& $python -m pip check
 tesseract --list-langs
 ollama pull qwen3-vl:2b
-.\.venv\Scripts\python.exe -m maintidoc.retrieval
-.\.venv\Scripts\python.exe -m streamlit run app.py
+ollama pull qwen2.5:0.5b
+$env:OLLAMA_TEXT_MODEL = 'qwen2.5:0.5b'
+& $python -m unittest discover -s tests -v
+& $python -m maintidoc.access
+$env:MAINTIDOC_ACCOUNTS = Join-Path $env:MAINTIDOC_DATA 'accounts.json'
+& $python -m maintidoc.retrieval
+& $python -m maintidoc.health --account reader
+& $python -m streamlit run app.py --server.port=8503
 ```
 
-L’interface s’ouvre sur [localhost:8501](http://localhost:8501). Arrêter Streamlit avant de réindexer avec le mode Qdrant embarqué. Relancer la commande d’indexation après une révision du manuel. Les versions précédentes restent dans le stockage local, et seules les preuves de la dernière indexation terminée sont interrogées. L’extraction des tableaux est adaptée à la mise en page du manuel fourni.
+Open the isolated app on [port 8503](http://127.0.0.1:8503). FastEmbed downloads multilingual MiniLM, CLIP B/32 vision and BGE-M3 INT8 on first use. `FASTEMBED_CACHE_PATH` points to a reusable cache. With a populated cache, `HF_HUB_OFFLINE=1` skips network metadata checks. The release records the exact Python packages and Ollama digests. [Release environment](evaluation-data/results/release-environment.json)
 
-`MAINTIDOC_DATA` déplace les données persistantes. `QDRANT_URL` permet d’utiliser un serveur Qdrant et `QDRANT_API_KEY` fournit sa clé si nécessaire. `OLLAMA_URL` et `OLLAMA_MODEL` changent le point d’accès ou le modèle vision. `OLLAMA_NUM_CTX` règle la taille du contexte, fixée à 4096 par défaut. `FASTEMBED_CACHE_PATH` déplace le cache des encodeurs.
+The runtime directory contains the registry, PDF and figure snapshots, embedded Qdrant, SQLite, and account configuration. The default is `.maintidoc`. On a memory-constrained host, set `MAINTIDOC_LOW_MEMORY=1`, `OLLAMA_KEEP_ALIVE=0`, `OLLAMA_NUM_CTX=2048`, and `OMP_THREAD_LIMIT=1`. `OLLAMA_VISION_NUM_CTX` can set the separate vision context, which defaults to at least 4096 tokens. Confirmed figure checks send one image with a maximum edge of 512 pixels and one caption. OCR and CLIP still receive the larger normalized upload. Reloading models trades latency for memory.
 
-## Les quatre étapes
+## Demo accounts and document access
 
-1. **Stockage.** Deux collections Qdrant persistantes, pour les passages et pour les figures. Chaque preuve conserve le document, sa révision, sa page, son identifiant et l’empreinte du PDF.
-2. **Recherche.** Les requêtes combinent vecteurs textuels et mots-clés. Une photo ajoute son OCR et sa similarité CLIP avec les figures. La fusion RRF fournit les candidats au reranker BGE multilingue. Chaque affirmation doit citer un extrait retrouvé et le passage cité doit l’étayer avant affichage.
-3. **Orchestration.** LangChain prépare les prompts. LangGraph orchestre la recherche, les lectures MCP, la réponse, une nouvelle tentative si une citation est invalide et l’interruption pour approbation. Une question sur un voyant orange sans code déclenche une clarification.
-4. **MCP.** Le serveur local en stdio expose `get_equipment_history`, `get_open_tickets` et `create_ticket`. Le bouton d’approbation autorise le contenu exact du brouillon pour la session en cours. SQLite conserve le ticket, son horodatage et l’identifiant de session. Un nouvel envoi du même brouillon retourne le ticket existant.
-
-## Démonstration
-
-- « Que signifie l’alerte AL-01 ? » La ligne de référence se trouve à la page 5.
-- « Quelle est la cause du voyant orange ? » Ajouter une photo si disponible. MaintiDoc demande le code, le modèle et le contexte du panneau.
-- « Consulte l’historique et prépare un ticket pour AL-01 sur HBA1. » Comparer le brouillon au manuel, puis le refuser ou approuver sa création. Demander ensuite « Quels sont les tickets ouverts ? »
-
-Les tests utilisent le vrai PDF, Tesseract, Qdrant, LangGraph et le transport MCP. Les encodeurs et le générateur de réponses sont remplacés par des doublures déterministes.
+The default Streamlit listener is loopback-only. Shared listeners require configured accounts. Provision two demo accounts in a fresh data directory.
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+if (-not $env:MAINTIDOC_DATA) { $env:MAINTIDOC_DATA = Join-Path (Get-Location).Path '.maintidoc' }
+& $python -m maintidoc.access
+$env:MAINTIDOC_ACCOUNTS = Join-Path $env:MAINTIDOC_DATA 'accounts.json'
+& $python -m maintidoc.health --account reader
 ```
 
-## Accès et exploitation
+When using the default data directory, set `MAINTIDOC_ACCOUNTS` to the absolute path of `.maintidoc/accounts.json`. Read the initial keys privately from `login-keys.json`. The application only needs the hashed account file. To rotate keys, generate replacement files in a fresh private directory and publish the new account file to the configured location. Reassign allowed documents and roles before switching over. A changed key invalidates an existing login, and the app and service reload roles and document grants when making access decisions.
 
-L’accès local par défaut repose sur le compte Windows et l’écoute sur 127.0.0.1. Pour activer les comptes applicatifs, générer deux clés avec `python -m maintidoc.access`, puis définir `MAINTIDOC_ACCOUNTS` sur le chemin absolu de `.maintidoc/accounts.json`. Les clés initiales sont dans `.maintidoc/login-keys.json`. Conserver ces fichiers dans le profil privé de l’opérateur. Un lecteur peut consulter le seul corpus SAN autorisé et les outils de lecture. Le rôle technicien permet aussi la création approuvée. Le serveur de maintenance revérifie le rôle lors de l’appel.
+Each account record has a `role` of `reader` or `technician`, a `sha256` of its high-entropy key, and an optional `documents` list. An omitted list grants `SAN-MAN-001`. An empty list grants no documents. A technician with both `SAN-MAN-001` and `SAN-DEMO-002` can demonstrate scoped retrieval. A ticket that quotes a restricted source requires that document grant to appear in open tickets. Keep the service on a trusted host and use authenticated TLS infrastructure for any shared deployment.
 
-Pour un lancement Docker local, démarrer Ollama sur l’hôte et rendre son API accessible au conteneur. Générer les comptes avant le premier lancement. Les volumes Docker ont leur propre index et leur propre cache de modèles.
+## Indexing and revisions
+
+The registry records each active document generation, printed revision, PDF fingerprint, extraction version and encoder signature. Indexing the same content and settings is a no-op after checking the published snapshot and vector counts. The index publishes the new generation after extraction and both collections succeed. A failed update keeps the active publication.
+
+The release expects extraction version 3. A legacy installation receives an incompatibility message from readiness and search. Stop processes using the embedded index, back up the private data directory, set `MAINTIDOC_DATA` to its absolute path, and run the index commands for each active document using its original document ID and printed revision. Confirm the new extraction version in the CLI output and run readiness before reopening Streamlit. For an isolated rehearsal, use a backup copy of the registry, assets and Qdrant storage with a separate account file and ticket database. [Migration evidence](evaluation-data/results/release-migration-v2.json)
 
 ```powershell
-docker compose build
-docker compose run --rm app python -m maintidoc.retrieval
-docker compose up -d
-docker compose ps
-docker compose logs app
+& $python -m maintidoc.retrieval
+& $python evaluation-data/create_fixture.py .maintidoc/demo-note-v1.pdf
+& $python -m maintidoc.retrieval .maintidoc/demo-note-v1.pdf --document-id SAN-DEMO-002 --revision 1.0
+& $python evaluation-data/create_fixture.py .maintidoc/demo-note-v2.pdf --revision 2.0
+& $python -m maintidoc.retrieval .maintidoc/demo-note-v2.pdf --document-id SAN-DEMO-002 --revision 2.0
+& $python -m maintidoc.retrieval --remove --document-id SAN-DEMO-002
 ```
 
-L’interface Docker écoute sur le port 8502 de la machine. La sonde contrôle Streamlit. Les événements de recherche contiennent le rôle, la durée, le nombre de sources et la présence éventuelle d’un brouillon. Le mode de secours se lance avec `python preview.py --index`, puis `python -m streamlit run preview.py`.
+For embedded Qdrant, stop Streamlit and Telegram before reindexing or starting another process that opens the index. For multiple processes, set `QDRANT_URL` and optionally `QDRANT_API_KEY`. Workers serving the same registry must share the same data directory and filesystem lock semantics. API clients scope points to allowed active generations before ranking. Replacement and removal take effect for new queries immediately. Old and failed generations remain on disk for in-flight consistency and operator inspection. Retire that storage according to the deployment’s retention policy.
 
-## Mesures et adaptation
+The SAN table and procedure layouts use page coordinates aligned to revision 1.1. Other PDFs support paragraph extraction, scanned-page OCR and images with nearby `FIG-<number>` captions. A changed SAN layout or a gridless, multi-column, or complex scanned table needs extraction review and possibly its own layout profile. Verify the printed ID, revision, page labels and procedure text before publishing a real document.
 
-Arrêter le serveur web si son processus détient le verrou Qdrant embarqué, ou utiliser un serveur Qdrant partagé. Exécuter `python -m maintidoc.evaluate` pour les douze questions du manuel. Recall@5 mesure la proportion des groupes de preuves retrouvés, nDCG@5 récompense leur position et MRR@10 utilise le rang de la première réponse pertinente. Les temps de recherche sont distincts des temps de génération.
+## Workflow and operations
 
-`python -m maintidoc.tune` ajuste une tête de classement à deux paramètres sur huit triplets du manuel avec le modèle multilingue gelé. L’expérience compare le score du modèle et le recouvrement lexical. Les questions de test diffèrent des requêtes d’apprentissage et proviennent du même document. `python -m maintidoc.demo` enregistre les réponses, leurs citations, les temps de réponse et trois essais sur des figures dégradées dans `evaluation-full.json`.
+1. PyMuPDF and Tesseract extract evidence. Qdrant keeps text and figures in separate persistent collections. Dense and lexical retrieval use reciprocal rank fusion and multilingual BGE reranking. CLIP supplies a separate visual match for an uploaded photo.
+2. LangGraph routes the question and verifies literal citations against scoped passages. Unambiguous alarm and procedure matches use the complete source directly. A table example preserves row order and cites each field. A confirmed figure requires agreement between the requested reference, the nearest permitted CLIP result, and the vision response. A mismatch prompts clarification.
+3. The local MCP server exposes `get_equipment_history`, `get_open_tickets`, and `create_ticket`. The exact draft, owning technician session and request ID are bound to approval. The write checks the current role and document grants and is transactional and idempotent. Pending approval is valid for 15 minutes and is tied to the service instance. After a restart, prepare a new draft for an unapproved request. An already approved request can be retried by the same authenticated session within its approval window, and a committed request returns its existing ticket. An application restart ends the browser session, but completed tickets remain in open tickets.
+4. Routine web logs include the role, duration, source count and whether a draft was staged. SQLite records the actor, request ID, timestamp and write outcome. Store the ticket database privately because its ticket records contain the approved description.
 
-Pour envoyer les métriques agrégées à une instance MLflow, définir `MLFLOW_TRACKING_URI` et lancer `python -m maintidoc.track evaluation-full.json`. Le client Telegram de consultation se lance avec `python -m maintidoc.telegram` après configuration de `TELEGRAM_BOT_TOKEN` et d’une liste de comptes privés autorisés dans `TELEGRAM_CHAT_IDS`. Avec le contrôle des comptes activé, ajouter un compte lecteur nommé `telegram-<chat_id>` pour chaque utilisateur autorisé. Le pilote Telegram traite les questions textuelles.
+Use `python -m maintidoc.health` before starting Streamlit to check the embedded index, Ollama model availability, OCR and MCP. Add `--account reader` when accounts are enabled. `--web-url http://127.0.0.1:8501` also checks Streamlit HTTP health. With a running embedded app, check the HTTP endpoint separately or point the readiness command at a shared Qdrant service. On errors, check the data directory, process holding the Qdrant lock, model names and free memory before starting a new service.
 
-Le suivi local utilise le paquet optionnel `mlflow-skinny==3.18.0`. Sans URI distante, les trois comparaisons peuvent être enregistrées dans `.maintidoc/mlruns`. Pour réutiliser les poids déjà téléchargés sous Windows avec Compose, définir `MAINTIDOC_MODEL_CACHE` sur le chemin absolu du cache FastEmbed avant de créer le conteneur. Les identifiants et les fichiers d’exécution restent dans `.maintidoc`.
+When Ollama times out on a photo, the app can still show the supported source caption or ask for the missing reference. Check the Ollama server log for context or memory errors. The OCR and CLIP stages can be validated independently with the demo report.
+
+The local preview still supports `python preview.py --index` and `python -m streamlit run preview.py`. It uses text and OCR with the cached MiniLM encoder, and its separate data directory defaults to `.maintidoc/preview`. Set `MAINTIDOC_PREVIEW_DATA` to override that directory.
+
+## Evaluation and telemetry
+
+```powershell
+& $python -m unittest discover -s tests -v
+& $python -m maintidoc.evaluate
+& $python -m maintidoc.evaluate --unranked
+& $python -m maintidoc.evaluate --adapted
+& $python -m maintidoc.demo --output .maintidoc/evaluation-current.json
+& $python -m maintidoc.demo --photo-profile --output .maintidoc/photo-profile.json
+& $python -m pip install mlflow-skinny==3.18.0
+& $python -m maintidoc.track .maintidoc/evaluation-current.json
+```
+
+The regression suite uses the real PDF, local Qdrant, LangGraph and MCP stdio, with deterministic encoder and model doubles where specified. Set `MAINTIDOC_TEST_QDRANT_URL` to an isolated, compatible Qdrant instance to enable the HTTP integration case. The demo uses real models and isolated ticket data. `MAINTIDOC_DATA` should point to the index being evaluated. Use a separate data directory for offline evaluation while Streamlit holds an embedded index lock. [Evaluation report](EVALUATION.md) · [Versioned cases](evaluation-data/scenarios-v1.json) · [Defense walkthrough](DEMO.md)
+
+MLflow records metrics, versions and a per-case report in `.maintidoc/mlruns` by default. For the Windows viewer, install `mlflow==3.18.0`, `waitress==3.0.2` and `graphql-core==3.2.6` in the viewer environment. The GraphQL dependency pin is needed for this release's run details page. Set `MLFLOW_ALLOW_FILE_STORE=true` and run `python -m mlflow ui --backend-store-uri .maintidoc/mlruns --host 127.0.0.1 --port 5000 '--waitress-opts=--threads=2'`. Set `MLFLOW_TRACKING_URI` only for an approved tracking destination. [Verified release run](evaluation-data/results/release-mlflow-v2.json)
+
+## Telegram and Docker
+
+For the text-only Telegram pilot, configure `TELEGRAM_BOT_TOKEN`, comma-separated private `TELEGRAM_CHAT_IDS`, and an account named `telegram-<chat_id>` with reader grants for each approved chat. Run `python -m maintidoc.telegram`. Telegram is forced to the reader role. For concurrent use with Streamlit, configure a shared Qdrant service and shared assets. Keep the token out of command history and logs.
+
+Compose provides the Streamlit container, Tesseract, MCP stdio, embedded Qdrant, corpus storage and a model cache. Ollama runs on the host and must be reachable from the container. Provision `.maintidoc/accounts.json` for the Compose secret and pull `qwen3-vl:2b` and `qwen2.5:0.5b` on the host.
+
+```powershell
+docker compose config --quiet
+$env:MAINTIDOC_COMPOSE_ACCOUNTS = $env:MAINTIDOC_ACCOUNTS
+docker compose -p maintidoc-release build
+docker compose -p maintidoc-release run --rm app python -m maintidoc.retrieval
+docker compose -p maintidoc-release run --rm app python -m maintidoc.health --account reader
+docker compose -p maintidoc-release up -d
+docker compose -p maintidoc-release ps
+docker compose -p maintidoc-release logs app
+Invoke-WebRequest http://127.0.0.1:8502/_stcore/health
+```
+
+Open the app at [port 8502](http://127.0.0.1:8502). Stop the app before reindexing its embedded volume. Set `MAINTIDOC_MODEL_CACHE` to reuse an existing compatible cache. After restarting the app, verify the same revised index and open ticket through the browser. The isolated native checks do not require Docker. See the evaluation report for the observed Compose and Docker engine status.

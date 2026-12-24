@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "case": "Q02",
+      "question": "Ou intervient le zoning ?",
+      "measurements": [
+        {
+          "phase": "first_request",
+          "seconds": 0.016210499990847893,
+          "model_calls": [],
+          "elements": [
+            "LEXIQUE-FC-3",
+            "FIG-02"
+          ]
+        },
+        {
+          "phase": "same_process_repeat",
+          "seconds": 0.008206899990909733,
+          "model_calls": [],
+          "elements": [
+            "LEXIQUE-FC-3",
+            "FIG-02"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "Q05",
+      "question": "Quel est le sens de AL-01 ?",
+      "measurements": [
+        {
+          "phase": "first_request",
+          "seconds": 0.011157100001582876,
+          "model_calls": [],
+          "elements": [
+            "AL-01"
+          ]
+        },
+        {
+          "phase": "same_process_repeat",
+          "seconds": 0.00925410000490956,
+          "model_calls": [],
+          "elements": [
+            "AL-01"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "Q11",
+      "question": "Quelle alerte touche la capacite ?",
+      "measurements": [
+        {
+          "phase": "first_request",
+          "seconds": 0.012847899997723289,
+          "model_calls": [],
+          "elements": [
+            "AL-04"
+          ]
+        },
+        {
+          "phase": "same_process_repeat",
+          "seconds": 0.007517799997003749,
+          "model_calls": [],
+          "elements": [
+            "AL-04"
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "model_keep_alive": "0",
+    "low_memory": true,
+    "fresh_process_per_case": true
+  },
+  "first_request": {
+    "n": 3,
+    "median": 0.012847899997723289,
+    "p95": 0.016210499990847893,
+    "timeouts": 0
+  },
+  "same_process_repeat": {
+    "n": 3,
+    "median": 0.008206899990909733,
+    "p95": 0.00925410000490956,
+    "timeouts": 0
+  }
+}

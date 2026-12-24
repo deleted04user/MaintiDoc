@@ -1,0 +1,49 @@
+{
+  "text_only_figure_query": [
+    "FIG-01",
+    "P2-1",
+    "FIG-02",
+    "P5-2",
+    "P2-2",
+    "AL-02"
+  ],
+  "direct_single_image_ollama": {
+    "structured_claims": 1
+  },
+  "confirmed_figure_rechecks": [
+    {
+      "vision_context": 4096,
+      "answer_seconds": 77.227,
+      "calls": [
+        {
+          "images": 1,
+          "result": "ReadTimeout",
+          "status": null,
+          "seconds": 60.407
+        }
+      ],
+      "cited_elements": [
+        "FIG-02"
+      ],
+      "clarification": ""
+    },
+    {
+      "vision_context": 4096,
+      "answer_seconds": 76.644,
+      "calls": [
+        {
+          "images": 1,
+          "sources": 1,
+          "result": "ReadTimeout",
+          "status": null,
+          "seconds": 60.395
+        }
+      ],
+      "cited_elements": [
+        "FIG-02"
+      ],
+      "clarification": "",
+      "response_note": "Extrait du manuel correspondant à la référence demandée."
+    }
+  ]
+}

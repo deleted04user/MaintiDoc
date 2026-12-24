@@ -1,0 +1,211 @@
+{
+  "encoder": "minilm-multilingual/clip-b32/bge-m3-int8",
+  "cases": [
+    {
+      "question": "Quel est le role des deux fabrics ?",
+      "top5": [
+        "P2-2",
+        "FIG-01",
+        "FIG-02",
+        "PERIMETRE-3",
+        "P2-1"
+      ],
+      "seconds": 1.91,
+      "recall5": 1.0,
+      "ndcg5": 0.6934264036172708,
+      "mrr10": 0.5
+    },
+    {
+      "question": "Ou intervient le zoning ?",
+      "top5": [
+        "P6-4",
+        "FIG-05",
+        "FIG-02",
+        "AUTORISATIONS-2",
+        "COMPOSANTS-1"
+      ],
+      "seconds": 0.03,
+      "recall5": 1.0,
+      "ndcg5": 0.5,
+      "mrr10": 0.3333333333333333
+    },
+    {
+      "question": "Que signifie MPIO ?",
+      "top5": [
+        "LEXIQUE-FC-5",
+        "FIG-02",
+        "FIG-05",
+        "AL-04",
+        "FIG-04"
+      ],
+      "seconds": 0.03,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0
+    },
+    {
+      "question": "Le disque B03 a-t-il un antecedent ?",
+      "top5": [
+        "FIG-03",
+        "P4-2",
+        "DISC-02",
+        "COMPOSANTS-3",
+        "AL-02"
+      ],
+      "seconds": 0.03,
+      "recall5": 0.5,
+      "ndcg5": 0.6131471927654584,
+      "mrr10": 1.0
+    },
+    {
+      "question": "Quel est le sens de AL-01 ?",
+      "top5": [
+        "AL-01",
+        "EXEMPLE-TICKET-2",
+        "AL-04",
+        "FIG-03",
+        "FIG-04"
+      ],
+      "seconds": 0.04,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0
+    },
+    {
+      "question": "Le voyant orange permet-il un diagnostic certain ?",
+      "top5": [
+        "P5-3",
+        "FIG-04",
+        "AL-02",
+        "AL-01",
+        "P1-5"
+      ],
+      "seconds": 0.04,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0
+    },
+    {
+      "question": "Que faut-il verifier avant un ticket ?",
+      "top5": [
+        "FIG-05",
+        "FIG-04",
+        "PROC-SAN-01",
+        "P2-4",
+        "DISC-02"
+      ],
+      "seconds": 0.08,
+      "recall5": 1.0,
+      "ndcg5": 0.5,
+      "mrr10": 0.3333333333333333
+    },
+    {
+      "question": "Qui doit approuver la creation du ticket ?",
+      "top5": [
+        "FIG-05",
+        "AUTORISATIONS-2",
+        "AUTORISATIONS-3",
+        "P7-2",
+        "PROC-SAN-01"
+      ],
+      "seconds": 0.04,
+      "recall5": 1.0,
+      "ndcg5": 0.5,
+      "mrr10": 0.3333333333333333
+    },
+    {
+      "question": "Quelle procedure correspond a une perte de chemin ?",
+      "top5": [
+        "DIAG-FC-01",
+        "FIG-01",
+        "FIG-03",
+        "FIG-02",
+        "FIG-04"
+      ],
+      "seconds": 0.03,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0
+    },
+    {
+      "question": "Peut-on declencher un failover depuis MaintiDoc ?",
+      "top5": [
+        "AUTORISATIONS-4",
+        "FIG-05",
+        "AUTORISATIONS-2",
+        "P6-4",
+        "AUTORISATIONS-3"
+      ],
+      "seconds": 0.04,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0
+    },
+    {
+      "question": "Quelle alerte touche la capacite ?",
+      "top5": [
+        "FIG-05",
+        "AL-04",
+        "P5-4",
+        "DISC-02",
+        "AL-02"
+      ],
+      "seconds": 0.03,
+      "recall5": 1.0,
+      "ndcg5": 0.6309297535714575,
+      "mrr10": 0.5
+    },
+    {
+      "question": "Quels elements retrouve-t-on dans le ticket exemple ?",
+      "top5": [
+        "FIG-05",
+        "P7-2",
+        "P5-3",
+        "DISC-02",
+        "FIG-01"
+      ],
+      "seconds": 0.04,
+      "recall5": 0.0,
+      "ndcg5": 0.0,
+      "mrr10": 0.1
+    }
+  ],
+  "timing": {
+    "first": 1.91,
+    "remaining": {
+      "n": 11,
+      "median": 0.04,
+      "p95": 0.08
+    }
+  },
+  "held_out_head_comparison": {
+    "excluded": [
+      "Q09",
+      "Q11"
+    ],
+    "n": 10,
+    "recall5": 0.85,
+    "ndcg5": 0.681,
+    "mrr10": 0.66,
+    "seconds": 0.228
+  },
+  "mean": {
+    "recall5": 0.875,
+    "ndcg5": 0.703,
+    "mrr10": 0.675,
+    "seconds": 0.195
+  },
+  "ranker": "rrf",
+  "benchmark": "san-manual-12",
+  "corpus": {
+    "SAN-MAN-001": {
+      "sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+      "revision": "1.1",
+      "filename": "Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+      "extraction": 2,
+      "encoder": "minilm-multilingual/clip-b32/bge-m3-int8",
+      "elements": 67,
+      "figures": 5
+    }
+  }
+}

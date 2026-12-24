@@ -1,0 +1,10 @@
+{
+  "reader_alarm_and_source": true,
+  "path_loss": true,
+  "reader_write_denied": true,
+  "uploaded_photo_and_figure": true,
+  "photo_clarification": true,
+  "history_refusal_no_ticket": true,
+  "approved_ticket_matches_open_ticket": true,
+  "ticket_visible_after_web_restart": true
+}

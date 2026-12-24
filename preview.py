@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-os.environ["MAINTIDOC_DATA"] = str(ROOT / ".maintidoc" / "preview")
+os.environ["MAINTIDOC_DATA"] = os.getenv("MAINTIDOC_PREVIEW_DATA", str(ROOT / ".maintidoc" / "preview"))
 os.environ["HF_HUB_OFFLINE"] = "1"
 
 from maintidoc import retrieval
@@ -23,11 +23,13 @@ class PreviewEncoders(retrieval.Encoders):
 
 
 class PreviewIndex(retrieval.Index):
+    supports_visual_confirmation = False
+
     def __init__(self):
         super().__init__(encoders=PreviewEncoders())
 
-    def search(self, query, photo=None, limit=6):
-        return super().search(query, limit=limit)
+    def search(self, query, photo=None, limit=6, **options):
+        return super().search(query, limit=limit, **options)
 
 
 if __name__ == "__main__" and "--index" in sys.argv:

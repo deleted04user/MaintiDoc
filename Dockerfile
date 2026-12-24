@@ -4,6 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr t
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
+COPY ranking-head.json .
 COPY maintidoc maintidoc
 COPY data data
 COPY .streamlit/config.toml .streamlit/config.toml

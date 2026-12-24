@@ -1,0 +1,33 @@
+{
+  "legacy_manifest_schema": 1,
+  "legacy_extraction": null,
+  "legacy_health_exit": 1,
+  "legacy_status": "qdrant: index incompatible ou incomplet (python -m maintidoc.retrieval)",
+  "migrated": {
+    "sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+    "revision": "1.1",
+    "filename": "Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+    "extraction": 3,
+    "encoder": "minilm-multilingual/clip-b32/bge-m3-int8",
+    "elements": 67,
+    "figures": 5
+  },
+  "new_generation": true,
+  "rejected_revision": "9.9",
+  "failed_reindex_kept_publication": true,
+  "post_failure_health_exit": 0,
+  "fresh_process_answers": [
+    {
+      "question": "Que signifie AL-01 ?",
+      "element": "AL-01",
+      "page": 5,
+      "quote": "ALARM-TAB-01 | Code: AL-01 | Etat: Orange | Signification pour le simulateur: Chemin FC degrade | Reponse documentaire: Verifier DIAG-FC-01 et FIG-02"
+    },
+    {
+      "question": "Quelle procédure correspond à une perte de chemin ?",
+      "element": "DIAG-FC-01",
+      "page": 3,
+      "quote": "Controle non intrusif - perte de chemin 1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau. Reference de diagnostic : DIAG-FC-01, figure FIG-02."
+    }
+  ]
+}

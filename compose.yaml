@@ -2,7 +2,7 @@ services:
   app:
     build: .
     ports:
-      - "127.0.0.1:8502:8501"
+      - "127.0.0.1:${MAINTIDOC_COMPOSE_PORT:-8502}:8501"
     environment:
       OLLAMA_URL: http://host.docker.internal:11434
       MAINTIDOC_ACCOUNTS: /run/secrets/accounts
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 secrets:
   accounts:
-    file: ./.maintidoc/accounts.json
+    file: ${MAINTIDOC_COMPOSE_ACCOUNTS:-./.maintidoc/accounts.json}
 volumes:
   corpus:
   models:

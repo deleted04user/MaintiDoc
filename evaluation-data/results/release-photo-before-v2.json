@@ -1,0 +1,35 @@
+{
+  "wall": 108.03,
+  "size": [
+    1090,
+    479
+  ],
+  "retrieval": 7.561935999998241,
+  "calls": [
+    {
+      "seconds": 51.745,
+      "status": "ok",
+      "images": 1,
+      "bytes": 54489,
+      "sources": 1
+    },
+    {
+      "seconds": 48.642,
+      "status": "ok",
+      "images": 1,
+      "bytes": 54489,
+      "sources": 1
+    }
+  ],
+  "note": "Extrait du manuel correspondant à la référence demandée.",
+  "answer": {
+    "claims": [
+      {
+        "source": 1,
+        "statement": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur. | OCR: FIG-02 | Fabric Fibre Channel et multipathing HBA 1 Switch FC A WWPN H1 Zones À HBA 2 Switch FC B WWPN H2 Zones B Verifier zoning, masking, MPIO et etat des deux chemins.",
+        "quote": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur. | OCR: FIG-02 | Fabric Fibre Channel et multipathing HBA 1 Switch FC A WWPN H1 Zones À HBA 2 Switch FC B WWPN H2 Zones B Verifier zoning, masking, MPIO et etat des deux chemins."
+      }
+    ],
+    "clarification": ""
+  }
+}

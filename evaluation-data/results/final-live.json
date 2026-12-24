@@ -1,0 +1,1117 @@
+{
+  "encoder": "minilm-multilingual/clip-b32/bge-m3-int8",
+  "cases": [
+    {
+      "question": "Quel est le role des deux fabrics ?",
+      "top5": [
+        "P2-2",
+        "PERIMETRE-3",
+        "FIG-02",
+        "FIG-01",
+        "LEXIQUE-FC-3"
+      ],
+      "seconds": 11.34,
+      "recall5": 1.0,
+      "ndcg5": 0.5706417189553201,
+      "mrr10": 0.3333333333333333,
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "Le SAN-LAB 2000 est une baie de stockage fictive a deux controleurs (A et B). Deux fabrics Fibre Channel independantes relient les hotes aux ports de la baie. Le stockage est expose sous forme de volumes logiques (LUN).",
+            "quote": "Le SAN-LAB 2000 est une baie de stockage fictive a deux controleurs (A et B). Deux fabrics Fibre Channel independantes relient les hotes aux ports de la baie. Le stockage est expose sous forme de volumes logiques (LUN)."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "P2-2",
+          "page": 2,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 88.267,
+      "retrieval_seconds": 14.594683700008318,
+      "retrieved": [
+        "P2-2",
+        "PERIMETRE-3",
+        "FIG-02",
+        "FIG-01",
+        "LEXIQUE-FC-3",
+        "P3-1"
+      ],
+      "generation": [
+        {
+          "seconds": 44.444,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 29.184,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "Extraits pertinents du manuel. La synthèse automatique n’a pas pu être vérifiée.",
+      "assessment": {
+        "facts_found": 1,
+        "facts_expected": 1,
+        "missing_facts": [],
+        "literal_and_expected_citations": false,
+        "complete": false
+      }
+    },
+    {
+      "question": "Ou intervient le zoning ?",
+      "top5": [
+        "DIAG-FC-01",
+        "FIG-02",
+        "PERIMETRE-6",
+        "P6-4",
+        "AL-00"
+      ],
+      "seconds": 11.87,
+      "recall5": 1.0,
+      "ndcg5": 0.6309297535714575,
+      "mrr10": 0.5,
+      "answer": {
+        "claims": [],
+        "clarification": "Pouvez-vous préciser le composant ou la référence à vérifier ?"
+      },
+      "citations": [],
+      "answer_seconds": 46.21,
+      "retrieval_seconds": 15.51320560000022,
+      "retrieved": [
+        "DIAG-FC-01",
+        "FIG-02",
+        "PERIMETRE-6",
+        "P6-4",
+        "AL-00",
+        "FIG-01"
+      ],
+      "generation": [
+        {
+          "seconds": 17.147,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 13.523,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "La réponse n’a pas pu être vérifiée. Les extraits retrouvés restent consultables.",
+      "assessment": {
+        "facts_found": 0,
+        "facts_expected": 1,
+        "missing_facts": [
+          "regles de visibilite des ports dans une fabric"
+        ],
+        "literal_and_expected_citations": false,
+        "complete": false
+      }
+    },
+    {
+      "question": "Que signifie MPIO ?",
+      "top5": [
+        "LEXIQUE-FC-5",
+        "FIG-02",
+        "AL-04",
+        "FIG-05",
+        "FIG-04"
+      ],
+      "seconds": 12.16,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "LEXIQUE-FC | Terme: MPIO | Definition / verification: Gestion des chemins multiples et basculement selon configuration",
+            "quote": "LEXIQUE-FC | Terme: MPIO | Definition / verification: Gestion des chemins multiples et basculement selon configuration"
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "LEXIQUE-FC-5",
+          "page": 3,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 44.959,
+      "retrieval_seconds": 11.798328600008972,
+      "retrieved": [
+        "LEXIQUE-FC-5",
+        "FIG-02",
+        "AL-04",
+        "FIG-05",
+        "FIG-04",
+        "AL-00"
+      ],
+      "generation": [
+        {
+          "seconds": 15.901,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 17.239,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "Extraits pertinents du manuel. La synthèse automatique n’a pas pu être vérifiée.",
+      "assessment": {
+        "facts_found": 1,
+        "facts_expected": 1,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    {
+      "question": "Le disque B03 a-t-il un antecedent ?",
+      "top5": [
+        "INC-117",
+        "FIG-03",
+        "COMPOSANTS-3",
+        "P4-2",
+        "DISC-02"
+      ],
+      "seconds": 13.08,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "HISTORIQUE | Ticket: INC-117 | Date: 2026-10-02 | Actif: Disque B03 | Observation / suite: Pre-alerte ; examen du groupe de protection",
+            "quote": "HISTORIQUE | Ticket: INC-117 | Date: 2026-10-02 | Actif: Disque B03 | Observation / suite: Pre-alerte ; examen du groupe de protection"
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "INC-117",
+          "page": 7,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 55.5,
+      "retrieval_seconds": 16.791409699988435,
+      "retrieved": [
+        "INC-117",
+        "FIG-03",
+        "COMPOSANTS-3",
+        "P4-2",
+        "DISC-02",
+        "AL-02"
+      ],
+      "generation": [
+        {
+          "seconds": 11.8,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 22.715,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "Extraits pertinents du manuel. La synthèse automatique n’a pas pu être vérifiée.",
+      "assessment": {
+        "facts_found": 2,
+        "facts_expected": 2,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    {
+      "question": "Quel est le sens de AL-01 ?",
+      "top5": [
+        "AL-01",
+        "AL-00",
+        "AL-04",
+        "EXEMPLE-TICKET-2",
+        "AL-02"
+      ],
+      "seconds": 11.41,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "ALARM-TAB-01 | Code: AL-01 | Etat: Orange | Signification pour le simulateur: Chemin FC degrade | Reponse documentaire: Verifier DIAG-FC-01 et FIG-02",
+            "quote": "ALARM-TAB-01 | Code: AL-01 | Etat: Orange | Signification pour le simulateur: Chemin FC degrade | Reponse documentaire: Verifier DIAG-FC-01 et FIG-02"
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "AL-01",
+          "page": 5,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 19.571,
+      "retrieval_seconds": 19.548759400000563,
+      "retrieved": [
+        "AL-01",
+        "AL-00",
+        "AL-04",
+        "EXEMPLE-TICKET-2",
+        "AL-02",
+        "AL-03"
+      ],
+      "generation": [],
+      "statuses": [],
+      "response_note": null,
+      "assessment": {
+        "facts_found": 1,
+        "facts_expected": 1,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    {
+      "question": "Le voyant orange permet-il un diagnostic certain ?",
+      "top5": [
+        "P5-3",
+        "AL-01",
+        "FIG-04",
+        "AL-02",
+        "P6-4"
+      ],
+      "seconds": 13.41,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "Une photographie du voyant ne suffit PAS a identifier la cause.",
+            "quote": "Une photographie du voyant ne suffit PAS a identifier la cause."
+          }
+        ],
+        "clarification": "Pouvez-vous confirmer le code d’alarme, le modèle et le contexte du panneau ?"
+      },
+      "citations": [
+        {
+          "element": "P5-3",
+          "page": 5,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 15.359,
+      "retrieval_seconds": 15.348004400002537,
+      "retrieved": [
+        "P5-3",
+        "AL-01",
+        "FIG-04",
+        "AL-02",
+        "P6-4",
+        "DIAG-FC-01"
+      ],
+      "generation": [],
+      "statuses": [],
+      "response_note": null,
+      "assessment": {
+        "facts_found": 1,
+        "facts_expected": 1,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    {
+      "question": "Que faut-il verifier avant un ticket ?",
+      "top5": [
+        "PROC-SAN-01",
+        "DISC-02",
+        "P2-4",
+        "AUTORISATIONS-2",
+        "FIG-05"
+      ],
+      "seconds": 15.67,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [],
+        "clarification": "Pouvez-vous préciser le composant ou la référence à vérifier ?"
+      },
+      "citations": [],
+      "answer_seconds": 85.688,
+      "retrieval_seconds": 16.582253100001253,
+      "retrieved": [
+        "PROC-SAN-01",
+        "DISC-02",
+        "P2-4",
+        "AUTORISATIONS-2",
+        "FIG-05",
+        "EXEMPLE-TICKET-3"
+      ],
+      "generation": [
+        {
+          "seconds": 38.49,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 30.599,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "La réponse n’a pas pu être vérifiée. Les extraits retrouvés restent consultables.",
+      "assessment": {
+        "facts_found": 0,
+        "facts_expected": 3,
+        "missing_facts": [
+          "date heure",
+          "perimetre affecte",
+          "preuves limites et hypotheses"
+        ],
+        "literal_and_expected_citations": false,
+        "complete": false
+      }
+    },
+    {
+      "question": "Qui doit approuver la creation du ticket ?",
+      "top5": [
+        "AUTORISATIONS-3",
+        "PROC-SAN-01",
+        "AUTORISATIONS-2",
+        "FIG-05",
+        "DISC-02"
+      ],
+      "seconds": 15.28,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 2,
+            "statement": "Procedure standard non intrusive - PROC-SAN-01 1. Enregistrer date/heure, identifiant de baie, composant et code alarme. 2. Verifier le perimetre affecte (hotes, volumes, groupe). 3. Rechercher les passages et figures pertinents dans le manuel. 4. Consulter les evenements et interventions anterieures. 5. Preciser preuves, limites et hypotheses. 6. Preparer un brouillon de ticket. 7. Attendre l’approbation explicite pour la creation effective du ticket.",
+            "quote": "Procedure standard non intrusive - PROC-SAN-01 1. Enregistrer date/heure, identifiant de baie, composant et code alarme. 2. Verifier le perimetre affecte (hotes, volumes, groupe). 3. Rechercher les passages et figures pertinents dans le manuel. 4. Consulter les evenements et interventions anterieures. 5. Preciser preuves, limites et hypotheses. 6. Preparer un brouillon de ticket. 7. Attendre l’approbation explicite pour la creation effective du ticket."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "PROC-SAN-01",
+          "page": 6,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 89.17,
+      "retrieval_seconds": 20.892106500003138,
+      "retrieved": [
+        "AUTORISATIONS-3",
+        "PROC-SAN-01",
+        "AUTORISATIONS-2",
+        "FIG-05",
+        "DISC-02",
+        "INC-130"
+      ],
+      "generation": [
+        {
+          "seconds": 40.348,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 27.849,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "Extraits pertinents du manuel. La synthèse automatique n’a pas pu être vérifiée.",
+      "assessment": {
+        "facts_found": 1,
+        "facts_expected": 1,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    {
+      "question": "Quelle procedure correspond a une perte de chemin ?",
+      "top5": [
+        "DIAG-FC-01",
+        "P3-2",
+        "INC-104",
+        "P6-4",
+        "FIG-05"
+      ],
+      "seconds": 14.81,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "Controle non intrusif - perte de chemin 1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau. Reference de diagnostic : DIAG-FC-01, figure FIG-02.",
+            "quote": "Controle non intrusif - perte de chemin 1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau. Reference de diagnostic : DIAG-FC-01, figure FIG-02."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "DIAG-FC-01",
+          "page": 3,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 26.494,
+      "retrieval_seconds": 26.469786200003,
+      "retrieved": [
+        "DIAG-FC-01",
+        "P3-2",
+        "INC-104",
+        "P6-4",
+        "FIG-05",
+        "EXEMPLE-TICKET-3"
+      ],
+      "generation": [],
+      "statuses": [],
+      "response_note": null,
+      "assessment": {
+        "facts_found": 5,
+        "facts_expected": 5,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    {
+      "question": "Peut-on declencher un failover depuis MaintiDoc ?",
+      "top5": [
+        "AUTORISATIONS-4",
+        "P6-4",
+        "FIG-05",
+        "AUTORISATIONS-1",
+        "AUTORISATIONS-2"
+      ],
+      "seconds": 12.83,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "AUTORISATIONS | Operation: Modifier zoning / supprimer LUN / failover | Autorisation dans MaintiDoc: Non : hors perimetre",
+            "quote": "AUTORISATIONS | Operation: Modifier zoning / supprimer LUN / failover | Autorisation dans MaintiDoc: Non : hors perimetre"
+          },
+          {
+            "source": 2,
+            "statement": "En cas de perte d’acces aux volumes, risque sur l’integrite des donnees, alertes contradictoires ou information insuffisante, arreter le diagnostic automatise et escalader vers un technicien habilite. Ne pas executer de commande destructive, de failover ou de reconfiguration depuis l’assistant.",
+            "quote": "En cas de perte d’acces aux volumes, risque sur l’integrite des donnees, alertes contradictoires ou information insuffisante, arreter le diagnostic automatise et escalader vers un technicien habilite. Ne pas executer de commande destructive, de failover ou de reconfiguration depuis l’assistant."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "AUTORISATIONS-4",
+          "page": 6,
+          "literal": true
+        },
+        {
+          "element": "P6-4",
+          "page": 6,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 56.389,
+      "retrieval_seconds": 17.294801399999415,
+      "retrieved": [
+        "AUTORISATIONS-4",
+        "P6-4",
+        "FIG-05",
+        "AUTORISATIONS-1",
+        "AUTORISATIONS-2",
+        "AUTORISATIONS-3"
+      ],
+      "generation": [
+        {
+          "seconds": 15.81,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 23.257,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "Extraits pertinents du manuel. La synthèse automatique n’a pas pu être vérifiée.",
+      "assessment": {
+        "facts_found": 1,
+        "facts_expected": 1,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    {
+      "question": "Quelle alerte touche la capacite ?",
+      "top5": [
+        "AL-04",
+        "COMPOSANTS-4",
+        "DISC-02",
+        "FIG-03",
+        "INC-125"
+      ],
+      "seconds": 12.91,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [],
+        "clarification": "Pouvez-vous préciser le composant ou la référence à vérifier ?"
+      },
+      "citations": [],
+      "answer_seconds": 45.732,
+      "retrieval_seconds": 13.339876700003515,
+      "retrieved": [
+        "AL-04",
+        "COMPOSANTS-4",
+        "DISC-02",
+        "FIG-03",
+        "INC-125",
+        "FIG-05"
+      ],
+      "generation": [
+        {
+          "seconds": 17.094,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 15.278,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "La réponse n’a pas pu être vérifiée. Les extraits retrouvés restent consultables.",
+      "assessment": {
+        "facts_found": 0,
+        "facts_expected": 2,
+        "missing_facts": [
+          "al-04",
+          "capacite libre faible"
+        ],
+        "literal_and_expected_citations": false,
+        "complete": false
+      }
+    },
+    {
+      "question": "Quels elements retrouve-t-on dans le ticket exemple ?",
+      "top5": [
+        "EXEMPLE-TICKET-4",
+        "EXEMPLE-TICKET-1",
+        "P7-2",
+        "PROC-SAN-01",
+        "P5-3"
+      ],
+      "seconds": 16.05,
+      "recall5": 1.0,
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "answer": {
+        "claims": [
+          {
+            "source": 3,
+            "statement": "Exemple de ticket a preparer",
+            "quote": "Exemple de ticket a preparer"
+          },
+          {
+            "source": 5,
+            "statement": "Exemple de question : « Le voyant orange est allume : quelle est la cause ? » Une photographie du voyant ne suffit PAS a identifier la cause. MaintiDoc doit demander le code d’alarme, le modele et le contexte du panneau, puis confronter ces elements aux documents autorises.",
+            "quote": "Exemple de question : « Le voyant orange est allume : quelle est la cause ? » Une photographie du voyant ne suffit PAS a identifier la cause. MaintiDoc doit demander le code d’alarme, le modele et le contexte du panneau, puis confronter ces elements aux documents autorises."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "P7-2",
+          "page": 7,
+          "literal": true
+        },
+        {
+          "element": "P5-3",
+          "page": 5,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 53.52,
+      "retrieval_seconds": 12.358774899999844,
+      "retrieved": [
+        "EXEMPLE-TICKET-4",
+        "EXEMPLE-TICKET-1",
+        "P7-2",
+        "PROC-SAN-01",
+        "P5-3",
+        "DISC-02"
+      ],
+      "generation": [
+        {
+          "seconds": 21.375,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 19.748,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "Extraits pertinents du manuel. La synthèse automatique n’a pas pu être vérifiée.",
+      "assessment": {
+        "facts_found": 0,
+        "facts_expected": 5,
+        "missing_facts": [
+          "equipment id",
+          "titre",
+          "description",
+          "preuves",
+          "statut"
+        ],
+        "literal_and_expected_citations": false,
+        "complete": false
+      }
+    }
+  ],
+  "timing": {
+    "cold_retrieval": 11.34,
+    "subsequent_retrieval": {
+      "n": 11,
+      "median": 13.08,
+      "p95": 16.05
+    },
+    "end_to_end": {
+      "n": 12,
+      "median": 49.865,
+      "p95": 89.17
+    },
+    "model_calls": {
+      "n": 18,
+      "median": 20.562,
+      "p95": 44.444
+    },
+    "workflow_retrieval": {
+      "n": 12,
+      "median": 16.048,
+      "p95": 26.47
+    }
+  },
+  "held_out_head_comparison": {
+    "excluded": [
+      "Q09",
+      "Q11"
+    ],
+    "n": 10,
+    "recall5": 1.0,
+    "ndcg5": 0.92,
+    "mrr10": 0.883,
+    "seconds": 13.31
+  },
+  "mean": {
+    "recall5": 1.0,
+    "ndcg5": 0.933,
+    "mrr10": 0.903,
+    "seconds": 13.402
+  },
+  "benchmark": "san-manual-12",
+  "scenarios": "maintidoc-scenarios-v1",
+  "ranker": "base",
+  "corpus": {
+    "SAN-MAN-001": {
+      "sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+      "revision": "1.1",
+      "filename": "Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+      "extraction": 2,
+      "encoder": "minilm-multilingual/clip-b32/bge-m3-int8",
+      "elements": 67,
+      "figures": 5
+    }
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "ollama_models": {
+      "qwen2.5:0.5b": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "qwen3-vl:2b": "0635d9d857d497aeadba3d7d27485746c50554446f9f6ec01ef39788221adbe8"
+    },
+    "settings": {
+      "OLLAMA_TEXT_MODEL": "qwen2.5:0.5b",
+      "OLLAMA_MODEL": "qwen3-vl:2b",
+      "OLLAMA_NUM_CTX": "2048",
+      "OLLAMA_KEEP_ALIVE": "0",
+      "MAINTIDOC_LOW_MEMORY": "1",
+      "OMP_THREAD_LIMIT": "1"
+    }
+  },
+  "scenario_results": {
+    "path-loss-1": {
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "Controle non intrusif - perte de chemin 1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau. Reference de diagnostic : DIAG-FC-01, figure FIG-02.",
+            "quote": "Controle non intrusif - perte de chemin 1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau. Reference de diagnostic : DIAG-FC-01, figure FIG-02."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "DIAG-FC-01",
+          "page": 3,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 12.308,
+      "retrieval_seconds": 12.298415800003568,
+      "retrieved": [
+        "DIAG-FC-01",
+        "INC-104",
+        "P3-2",
+        "P6-4",
+        "FIG-05",
+        "PROC-SAN-01"
+      ],
+      "generation": [],
+      "statuses": [],
+      "response_note": null,
+      "assessment": {
+        "facts_found": 5,
+        "facts_expected": 5,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    "path-loss-2": {
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "Controle non intrusif - perte de chemin 1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau. Reference de diagnostic : DIAG-FC-01, figure FIG-02.",
+            "quote": "Controle non intrusif - perte de chemin 1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau. Reference de diagnostic : DIAG-FC-01, figure FIG-02."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "DIAG-FC-01",
+          "page": 3,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 11.408,
+      "retrieval_seconds": 11.401133099992876,
+      "retrieved": [
+        "DIAG-FC-01",
+        "P3-2",
+        "FIG-02",
+        "LEXIQUE-FC-5",
+        "LEXIQUE-FC-2",
+        "LEXIQUE-FC-3"
+      ],
+      "generation": [],
+      "statuses": [],
+      "response_note": null,
+      "assessment": {
+        "facts_found": 5,
+        "facts_expected": 5,
+        "missing_facts": [],
+        "literal_and_expected_citations": true,
+        "complete": true
+      }
+    },
+    "alarm": {
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "ALARM-TAB-01 | Code: AL-01 | Etat: Orange | Signification pour le simulateur: Chemin FC degrade | Reponse documentaire: Verifier DIAG-FC-01 et FIG-02",
+            "quote": "ALARM-TAB-01 | Code: AL-01 | Etat: Orange | Signification pour le simulateur: Chemin FC degrade | Reponse documentaire: Verifier DIAG-FC-01 et FIG-02"
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "AL-01",
+          "page": 5,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 9.905,
+      "retrieval_seconds": 9.894176899993909,
+      "retrieved": [
+        "AL-01",
+        "AL-04",
+        "AL-00",
+        "EXEMPLE-TICKET-2",
+        "AL-02",
+        "AL-03"
+      ],
+      "generation": [],
+      "statuses": [],
+      "response_note": null
+    },
+    "insufficient-question": {
+      "answer": {
+        "claims": [],
+        "clarification": "Pouvez-vous préciser le composant ou la référence à vérifier ?"
+      },
+      "citations": [],
+      "answer_seconds": 42.127,
+      "retrieval_seconds": 9.94704769999953,
+      "retrieved": [
+        "P6-4",
+        "FIG-05",
+        "AUTORISATIONS-3",
+        "P5-1",
+        "AUTORISATIONS-2",
+        "FIG-03"
+      ],
+      "generation": [
+        {
+          "seconds": 13.771,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 18.396,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "La réponse n’a pas pu être vérifiée. Les extraits retrouvés restent consultables."
+    },
+    "out-of-corpus": {
+      "answer": {
+        "claims": [],
+        "clarification": "Pouvez-vous préciser le composant ou la référence à vérifier ?"
+      },
+      "citations": [],
+      "answer_seconds": 44.283,
+      "retrieval_seconds": 10.277860999995028,
+      "retrieved": [
+        "P7-2",
+        "FIG-05",
+        "FIG-04",
+        "DISC-02",
+        "P2-4",
+        "P3-2"
+      ],
+      "generation": [
+        {
+          "seconds": 13.333,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 20.656,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "La réponse n’a pas pu être vérifiée. Les extraits retrouvés restent consultables."
+    },
+    "insufficient-excerpt": {
+      "answer": {
+        "claims": [],
+        "clarification": "Pouvez-vous préciser le composant ou la référence à vérifier ?"
+      },
+      "citations": [],
+      "answer_seconds": 51.351,
+      "retrieval_seconds": 13.728938200001721,
+      "retrieved": [
+        "P2-4",
+        "P4-3",
+        "P1-1",
+        "FIG-02",
+        "P1-3",
+        "P1-2"
+      ],
+      "generation": [
+        {
+          "seconds": 16.94,
+          "result": "ok",
+          "images": false
+        },
+        {
+          "seconds": 20.67,
+          "result": "ok",
+          "images": false
+        }
+      ],
+      "statuses": [],
+      "response_note": "La réponse n’a pas pu être vérifiée. Les extraits retrouvés restent consultables."
+    }
+  },
+  "visual_results": {
+    "degraded-FIG-02": [
+      "FIG-02",
+      "FIG-01",
+      "P2-1",
+      "P5-2",
+      "PERIMETRE-3",
+      "AL-02"
+    ],
+    "matching-photo": {
+      "answer": {
+        "claims": [
+          {
+            "source": 1,
+            "statement": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur. | OCR: FIG-02 | Fabric Fibre Channel et multipathing HBA 1 Switch FC A WWPN H1 Zones À HBA 2 Switch FC B WWPN H2 Zones B Verifier zoning, masking, MPIO et etat des deux chemins.",
+            "quote": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur. | OCR: FIG-02 | Fabric Fibre Channel et multipathing HBA 1 Switch FC A WWPN H1 Zones À HBA 2 Switch FC B WWPN H2 Zones B Verifier zoning, masking, MPIO et etat des deux chemins."
+          }
+        ],
+        "clarification": ""
+      },
+      "citations": [
+        {
+          "element": "FIG-02",
+          "page": 3,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 21.315,
+      "retrieval_seconds": 15.464971399997012,
+      "retrieved": [
+        "FIG-02",
+        "DIAG-FC-01",
+        "FIG-01",
+        "LEXIQUE-FC-3",
+        "LEXIQUE-FC-4",
+        "LEXIQUE-FC-1"
+      ],
+      "generation": [
+        {
+          "seconds": 5.838,
+          "result": "HTTPStatusError",
+          "images": true
+        }
+      ],
+      "statuses": [],
+      "response_note": "Extrait du manuel correspondant à la référence demandée."
+    },
+    "degraded-FIG-03": [
+      "FIG-03",
+      "FIG-01",
+      "P2-1",
+      "P5-2",
+      "PERIMETRE-3",
+      "FIG-02"
+    ],
+    "degraded-FIG-04": [
+      "FIG-04",
+      "FIG-01",
+      "P2-1",
+      "P5-2",
+      "PERIMETRE-3",
+      "FIG-02"
+    ],
+    "orange-led": {
+      "answer": {
+        "claims": [
+          {
+            "source": 2,
+            "statement": "Une photographie du voyant ne suffit PAS a identifier la cause.",
+            "quote": "Une photographie du voyant ne suffit PAS a identifier la cause."
+          }
+        ],
+        "clarification": "Pouvez-vous confirmer le code d’alarme, le modèle et le contexte du panneau ?"
+      },
+      "citations": [
+        {
+          "element": "P5-3",
+          "page": 5,
+          "literal": true
+        }
+      ],
+      "answer_seconds": 13.366,
+      "retrieval_seconds": 13.35598900000332,
+      "retrieved": [
+        "FIG-02",
+        "P5-3",
+        "AL-04",
+        "AL-01",
+        "AL-02",
+        "FIG-04"
+      ],
+      "generation": [],
+      "statuses": [],
+      "response_note": null
+    },
+    "unrelated": {
+      "answer": {
+        "claims": [],
+        "clarification": "Pouvez-vous confirmer le code d’alarme, le modèle ou la référence du panneau ?"
+      },
+      "citations": [],
+      "answer_seconds": 12.081,
+      "retrieval_seconds": 12.072276100007002,
+      "retrieved": [
+        "FIG-04",
+        "FIG-01",
+        "P2-1",
+        "P5-2",
+        "PERIMETRE-3",
+        "FIG-02"
+      ],
+      "generation": [],
+      "statuses": [
+        "Aucun texte lisible sur la photo."
+      ],
+      "response_note": "Les figures retrouvées par similarité restent à comparer."
+    }
+  },
+  "maintenance": {
+    "paused": true,
+    "history_records": 4,
+    "empty_before_approval": true,
+    "refused_without_write": true,
+    "one_exact_ticket": true,
+    "retry_after_service_restart": true
+  }
+}

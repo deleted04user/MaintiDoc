@@ -1,0 +1,134 @@
+{
+  "image": "SAN-MAN-001 / FIG-02",
+  "upload_bytes": 54489,
+  "first": {
+    "seconds": 45.39794520000578,
+    "resident_before": [],
+    "resident_after": [
+      {
+        "name": "qwen3-vl:2b",
+        "size": 1930417929,
+        "size_vram": 0,
+        "context_length": 4096
+      }
+    ],
+    "stages": {
+      "ocr_seconds": 0.3493858000001637,
+      "lookup_seconds": 0.002314999990630895,
+      "clip_seconds": 0.6596086999925319,
+      "visual_qdrant_seconds": 0.0007804000051692128,
+      "vision_assembly_seconds": 0.006313899997621775,
+      "vision_width": 512,
+      "vision_height": 225,
+      "vision_bytes": 19008,
+      "total_duration": 44.1256227,
+      "load_duration": 4.36842,
+      "prompt_eval_duration": 38.977051,
+      "eval_duration": 0.731133,
+      "prompt_eval_count": 1182,
+      "eval_count": 7,
+      "vision_request_seconds": 44.331112500003655,
+      "vision_validation_seconds": 0.0007653000066056848
+    },
+    "result": "matched",
+    "calls": [
+      {
+        "seconds": 44.33107559999917,
+        "status": "ok",
+        "images": 1,
+        "image_bytes": 19008,
+        "schema": "VisionMatch"
+      }
+    ],
+    "answer": {
+      "claims": [
+        {
+          "source": 1,
+          "statement": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur.",
+          "quote": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur."
+        }
+      ],
+      "clarification": ""
+    },
+    "note": null,
+    "evidence": [
+      "FIG-02"
+    ]
+  },
+  "repeat": {
+    "seconds": 2.687612800000352,
+    "resident_before": [
+      {
+        "name": "qwen3-vl:2b",
+        "size": 1930417929,
+        "size_vram": 0,
+        "context_length": 4096
+      }
+    ],
+    "resident_after": [
+      {
+        "name": "qwen3-vl:2b",
+        "size": 1930417929,
+        "size_vram": 0,
+        "context_length": 4096
+      }
+    ],
+    "stages": {
+      "ocr_seconds": 0.447308000002522,
+      "lookup_seconds": 0.0012149999965913594,
+      "clip_seconds": 0.9302418999868678,
+      "visual_qdrant_seconds": 0.0007341000018641353,
+      "vision_assembly_seconds": 0.008777900002314709,
+      "vision_width": 512,
+      "vision_height": 225,
+      "vision_bytes": 19008,
+      "total_duration": 0.8860057,
+      "load_duration": 0.2402714,
+      "prompt_eval_duration": 0.113568,
+      "eval_duration": 0.472519,
+      "prompt_eval_count": 1182,
+      "eval_count": 7,
+      "vision_request_seconds": 1.2473363000026438,
+      "vision_validation_seconds": 0.0004940000071655959
+    },
+    "result": "matched",
+    "calls": [
+      {
+        "seconds": 1.2473004999919794,
+        "status": "ok",
+        "images": 1,
+        "image_bytes": 19008,
+        "schema": "VisionMatch"
+      }
+    ],
+    "answer": {
+      "claims": [
+        {
+          "source": 1,
+          "statement": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur.",
+          "quote": "FIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur."
+        }
+      ],
+      "clarification": ""
+    },
+    "note": null,
+    "evidence": [
+      "FIG-02"
+    ]
+  },
+  "direct_replay_of_app_payload": {
+    "source": 1,
+    "ollama": {
+      "total_duration": 0.8705336,
+      "load_duration": 0.1934335,
+      "prompt_eval_duration": 0.099416,
+      "eval_duration": 0.529405999,
+      "prompt_eval_count": 1182,
+      "eval_count": 7
+    },
+    "seconds": 1.1223991000006208
+  },
+  "keep_alive": "2m",
+  "context": 4096,
+  "model": "qwen3-vl:2b"
+}

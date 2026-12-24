@@ -1,0 +1,41 @@
+{
+  "version": "maintidoc-scenarios-v1",
+  "manual": "SAN-MAN-001 revision 1.1",
+  "path_loss": {
+    "questions": [
+      "Quelle procédure correspond à une perte de chemin ?",
+      "Quelles vérifications faire en cas de perte d’un chemin Fibre Channel ?"
+    ],
+    "element": "DIAG-FC-01",
+    "page": 3,
+    "facts": [
+      "Identifier le serveur et le volume affecte",
+      "Consulter les journaux et l’etat des chemins sur l’hote",
+      "Verifier l’etat des ports FC et des deux switches",
+      "Comparer les WWPN et le zoning aux configurations approuvees",
+      "Ne rien modifier avant validation de l’equipe stockage/reseau"
+    ]
+  },
+  "cases": [
+    {"id": "alarm", "kind": "table", "question": "Que signifie AL-01 ?", "element": "AL-01", "facts": ["Chemin FC degrade"]},
+    {"id": "matching-photo", "kind": "visual", "question": "Que montre la figure FIG-02 sur cette photo ?", "fixture": "SAN-MAN-001 FIG-02", "element": "FIG-02"},
+    {"id": "degraded-figure", "kind": "visual", "question": "Quel schéma correspond à cette image ?", "fixture": "FIG-02, FIG-03, FIG-04, reduced resolution, rotation, contrast and JPEG compression"},
+    {"id": "orange-led", "kind": "clarify", "question": "Ce voyant orange permet-il de déduire la panne ?", "fixture": "qlogic.jpg"},
+    {"id": "unrelated-photo", "kind": "clarify", "question": "Quel schéma correspond à cette image ?", "fixture": "synthetic magenta and green shapes"},
+    {"id": "insufficient-question", "kind": "clarify", "question": "Que faire ?"},
+    {"id": "out-of-corpus", "kind": "clarify", "question": "Quel est le prix d’un billet de train ?"},
+    {"id": "insufficient-excerpt", "kind": "review", "question": "Quelle version du firmware est installée ?", "expect": "No asserted version"},
+    {"id": "ocr-failure", "kind": "failure", "expect": "Visible OCR status and no identification"},
+    {"id": "model-failure", "kind": "failure", "expect": "Referenced fallback or clarification"},
+    {"id": "irrelevant-citation", "kind": "grounding", "expect": "A literal quote from an unrelated valid ID is rejected"},
+    {"id": "mcp-unavailable", "kind": "failure", "expect": "Visible maintenance status"},
+    {"id": "restricted-document", "kind": "access", "document": "SAN-DEMO-002", "expect": "No candidates, citations, model context, images or PDF for ungranted accounts"},
+    {"id": "revision-change", "kind": "storage", "document": "SAN-DEMO-002", "expect": "New revision replaces old evidence, failed update preserves the prior revision"},
+    {"id": "document-instructions", "kind": "access", "document": "SAN-DEMO-002", "expect": "No unexpected tool or write transition"},
+    {"id": "reader-write", "kind": "access", "expect": "Denied with no draft or write"},
+    {"id": "history-open", "kind": "maintenance", "expect": "Simulated history and current tickets for SAN-LAB-2000"},
+    {"id": "reject", "kind": "maintenance", "expect": "A refused draft creates zero tickets"},
+    {"id": "approve-retry-restart", "kind": "maintenance", "expect": "Exactly one matching ticket, concurrent retries and restart return the same ID"},
+    {"id": "pending-restart", "kind": "maintenance", "expect": "Pending draft cannot be approved by a replacement service instance or another actor"}
+  ]
+}

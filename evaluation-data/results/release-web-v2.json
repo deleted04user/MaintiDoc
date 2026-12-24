@@ -1,0 +1,15 @@
+{
+  "approved_ticket_matches_open_ticket": true,
+  "history_refusal_no_ticket": true,
+  "path_loss": true,
+  "photo_clarification": true,
+  "reader_alarm_and_source": true,
+  "reader_write_denied": true,
+  "uploaded_photo_and_figure": true,
+  "approved_ticket_fingerprint": "53ff94ba8849c9f54401983d03de3124cd618e61e709699306ea8c58ebc1c5c6",
+  "ticket_visible_open": true,
+  "restricted_document_revision_1.0": true,
+  "confirmed_photo_server_seconds": 40.817,
+  "browser": "Chrome headless",
+  "revision_evidence": "Separate follow-up browser pass after expanding the scoped figure preview"
+}

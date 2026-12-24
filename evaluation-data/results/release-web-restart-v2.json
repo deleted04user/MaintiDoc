@@ -1,0 +1,7 @@
+{
+  "approved_ticket_fingerprint": "53ff94ba8849c9f54401983d03de3124cd618e61e709699306ea8c58ebc1c5c6",
+  "ticket_visible_open": true,
+  "ticket_visible_after_web_restart": true,
+  "same_ticket_and_description_after_restart": true,
+  "restricted_document_revision_2.0": true
+}
