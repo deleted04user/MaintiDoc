@@ -1,0 +1,12 @@
+{
+  "reader_alarm_and_source": true,
+  "path_loss": true,
+  "reader_write_denied": true,
+  "uploaded_photo_and_figure": true,
+  "confirmed_photo_browser_seconds": 21.224,
+  "photo_clarification": true,
+  "history_refusal_no_ticket": true,
+  "approved_ticket_matches_open_ticket": true,
+  "approved_ticket_fingerprint": "c421b4885fd9f0bf04a8dce0df3161a2e8ca039e4ba368a8fbb197a88889d1fd",
+  "restricted_document_revision_1.0": true
+}

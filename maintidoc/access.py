@@ -51,13 +51,26 @@ def identify():
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Prépare deux comptes de démonstration.")
+    parser.add_argument("--coursework", action="store_true", help="Accorde le corpus pédagogique supplémentaire")
+    args = parser.parse_args()
     folder = Path(os.getenv("MAINTIDOC_DATA", ".maintidoc"))
     folder.mkdir(parents=True, exist_ok=True)
     if any((folder / filename).exists() for filename in ("accounts.json", "login-keys.json")):
         raise SystemExit("Les fichiers de comptes existent déjà. Choisissez un nouveau MAINTIDOC_DATA.")
     keys = {r: secrets.token_urlsafe(32) for r in ("reader", "technician")}
+    records = {role: {"role": role, "sha256": hashlib.sha256(key.encode()).hexdigest()}
+               for role, key in keys.items()}
+    if args.coursework:
+        from .corpus import DOCUMENT
+        from .coursework import documents
+
+        corpus = list(documents())
+        records["reader"]["documents"] = [DOCUMENT, *[d["document_id"] for d in corpus if d["family"] == "SAN"]]
+        records["technician"]["documents"] = [DOCUMENT, *[d["document_id"] for d in corpus]]
     with (folder / "accounts.json").open("x", encoding="utf-8") as handle:
-        json.dump({r: {"role": r, "sha256": hashlib.sha256(k.encode()).hexdigest()}
-                   for r,k in keys.items()}, handle, indent=2)
+        json.dump(records, handle, indent=2)
     with (folder / "login-keys.json").open("x", encoding="utf-8") as handle:
         json.dump(keys, handle, indent=2)

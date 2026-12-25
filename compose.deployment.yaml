@@ -1,0 +1,112 @@
+# Optional coursework deployment. The single-container demo remains in compose.yaml.
+x-service-environment: &service-environment
+  MAINTIDOC_ACCOUNTS: /run/secrets/accounts
+  MAINTIDOC_PG_HOST: metadata
+  MAINTIDOC_PG_PASSWORD_FILE: /run/secrets/postgres_password
+  MAINTIDOC_OBJECT_ENDPOINT: objects:9000
+  MAINTIDOC_OBJECT_TLS: "0"
+  MAINTIDOC_OBJECT_ACCESS_FILE: /run/secrets/object_access
+  MAINTIDOC_OBJECT_SECRET_FILE: /run/secrets/object_secret
+  QDRANT_URL: http://vectors:6333
+  OLLAMA_URL: ${MAINTIDOC_COMPOSE_OLLAMA_URL:-http://host.docker.internal:11434}
+  OLLAMA_TEXT_MODEL: qwen2.5:0.5b
+  OLLAMA_NUM_CTX: "2048"
+  OLLAMA_VISION_NUM_CTX: "4096"
+  OLLAMA_KEEP_ALIVE: "${MAINTIDOC_COMPOSE_KEEP_ALIVE:-0}"
+  FASTEMBED_CACHE_PATH: /models
+  HF_HUB_OFFLINE: "${MAINTIDOC_COMPOSE_OFFLINE:-0}"
+  MAINTIDOC_LOW_MEMORY: "1"
+  OMP_THREAD_LIMIT: "1"
+
+x-service-secrets: &service-secrets
+  - accounts
+  - postgres_password
+  - object_access
+  - object_secret
+
+services:
+  app:
+    build:
+      args:
+        MAINTIDOC_SERVICE: "1"
+    environment: *service-environment
+    secrets: *service-secrets
+    depends_on:
+      metadata:
+        condition: service_healthy
+      objects:
+        condition: service_started
+      vectors:
+        condition: service_started
+  api:
+    build:
+      context: .
+      args:
+        MAINTIDOC_SERVICE: "1"
+    command: ["python", "-m", "uvicorn", "maintidoc.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    environment: *service-environment
+    secrets: *service-secrets
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - corpus:/app/.maintidoc
+      - ${MAINTIDOC_MODEL_CACHE:-models}:/models
+    ports:
+      - "127.0.0.1:${MAINTIDOC_API_PORT:-8002}:8000"
+    mem_limit: 2500m
+    cpus: 2
+    depends_on:
+      metadata:
+        condition: service_healthy
+      objects:
+        condition: service_started
+      vectors:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+  metadata:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: maintidoc
+      POSTGRES_USER: maintidoc
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - metadata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maintidoc -d maintidoc"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  objects:
+    build:
+      context: .
+      dockerfile: Dockerfile.minio
+    environment:
+      MINIO_ROOT_USER_FILE: /run/secrets/object_access
+      MINIO_ROOT_PASSWORD_FILE: /run/secrets/object_secret
+    secrets:
+      - object_access
+      - object_secret
+    volumes:
+      - objects:/data
+  vectors:
+    image: qdrant/qdrant:v1.20.0
+    volumes:
+      - vectors:/qdrant/storage
+
+secrets:
+  postgres_password:
+    file: ${MAINTIDOC_PG_PASSWORD_FILE:-./.maintidoc/deployment/postgres-password}
+  object_access:
+    file: ${MAINTIDOC_OBJECT_ACCESS_FILE:-./.maintidoc/deployment/object-access}
+  object_secret:
+    file: ${MAINTIDOC_OBJECT_SECRET_FILE:-./.maintidoc/deployment/object-secret}
+volumes:
+  metadata:
+  objects:
+  vectors:

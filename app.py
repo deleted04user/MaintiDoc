@@ -10,10 +10,11 @@ from streamlit.logger import get_logger
 from langgraph.types import Command
 from PIL.Image import DecompressionBombError
 
-from maintidoc.corpus import DATA, DOCUMENT, EQUIPMENT, normalize_photo
+from maintidoc.corpus import DOCUMENT, EQUIPMENT, EQUIPMENT_DOCUMENTS, normalize_photo
 from maintidoc.access import identify
 from maintidoc.maintenance import Maintenance
 from maintidoc.permissions import permissions
+from maintidoc.processing import processing_deadline
 from maintidoc.retrieval import Index
 from maintidoc.workflow import build_workflow
 
@@ -28,14 +29,14 @@ def resources(_index_factory):
 
 
 account, role = identify()
-if not (DATA / "active-index.json").exists():
-    st.info("Le manuel doit être indexé avant la première recherche.")
-    st.code("python -m maintidoc.retrieval", language="powershell")
-    st.stop()
-
 try:
     index, maintenance = resources(globals().get("index_factory", Index))
     role, documents = permissions(account, role)
+    if not index.documents():
+        st.info("Le manuel doit être indexé avant la première recherche.")
+        st.code("python -m maintidoc.retrieval", language="powershell")
+        st.stop()
+    equipment_options = [name for name in EQUIPMENT_DOCUMENTS if index.equipment_scope(documents, name)]
 except (OSError, ValueError, RuntimeError):
     st.error("Le stockage documentaire ou la configuration des comptes est indisponible.")
     st.stop()
@@ -63,7 +64,11 @@ main, sources = st.columns([3, 2], gap="large")
 with main:
     st.subheader("Diagnostic documentaire")
     with st.form("question"):
-        question = st.text_area("Question sur le SAN", placeholder="Que signifie l’alarme AL-01 ?",
+        equipment = equipment_options[0] if equipment_options else EQUIPMENT
+        if len(equipment_options) > 1:
+            equipment = st.selectbox("Équipement documentaire", equipment_options, disabled=session.pending)
+        question = st.text_area("Question sur le SAN" if equipment == EQUIPMENT else "Question sur le simulateur",
+                                placeholder="Que signifie l’alarme AL-01 ?" if equipment == EQUIPMENT else None,
                                 max_chars=1200, disabled=session.pending)
         upload = st.file_uploader("Photo du panneau ou du composant", type=["png", "jpg", "jpeg", "webp"],
                                   disabled=session.pending)
@@ -81,10 +86,10 @@ with main:
                 config = {"configurable": {"thread_id": uuid4().hex}, "recursion_limit": 14}
                 try:
                     started = time.monotonic()
-                    with st.spinner("Recherche dans le manuel…"):
+                    with st.spinner("Recherche dans le manuel…"), processing_deadline():
                         result = session.graph.invoke({
                             "question": question.strip(), "photo": photo, "actor": session.actor,
-                            "equipment_id": EQUIPMENT, "ticket_requested": prepare, "role": role,
+                            "equipment_id": equipment, "ticket_requested": prepare, "role": role,
                         }, config)
                 except (OSError, ValueError, RuntimeError, ImportError, ExceptionGroup):
                     st.error("Recherche indisponible. Vérifiez Qdrant, l’index et les modèles de recherche.")
@@ -147,8 +152,9 @@ with main:
             declined = reject.button("Refuser le brouillon", disabled=retry)
             if accepted or declined:
                 try:
-                    session.result = session.graph.invoke(None if retry else Command(resume=accepted),
-                                                          session.config)
+                    with processing_deadline():
+                        session.result = session.graph.invoke(None if retry else Command(resume=accepted),
+                                                              session.config)
                 except PermissionError:
                     session.graph.checkpointer.delete_thread(session.config["configurable"]["thread_id"])
                     session.result = {}

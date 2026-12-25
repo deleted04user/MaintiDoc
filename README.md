@@ -2,6 +2,8 @@
 
 MaintiDoc is a French-language maintenance assistant for the fictional SAN-LAB 2000 simulator. It searches text, tables and figures, presents page-level evidence, reads simulated maintenance records, and creates a ticket after a technician approves the displayed draft. The [project brief](data/Projet_IA_Generative_Multimodale_V2.pdf) and [SAN manual](data/Manuel_Maintenance_SAN_Projet_Integrateur.pdf) are included.
 
+The coursework extension adds the fictional CLIM-LAB 1000 family, a 33-document corpus, a 150-case benchmark, and a separate FastAPI deployment using PostgreSQL, MinIO and shared Qdrant. [Coursework setup and results](COURSEWORK.md)
+
 ## Start on Windows
 
 Install Python 3.13, Tesseract with `fra` and `eng`, and Ollama. Allow several GB of free storage for Python dependencies and model caches. Use a PowerShell session from the repository root without an existing MaintiDoc account or Qdrant override.

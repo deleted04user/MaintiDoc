@@ -4,11 +4,12 @@ services:
     ports:
       - "127.0.0.1:${MAINTIDOC_COMPOSE_PORT:-8502}:8501"
     environment:
-      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_URL: ${MAINTIDOC_COMPOSE_OLLAMA_URL:-http://host.docker.internal:11434}
       MAINTIDOC_ACCOUNTS: /run/secrets/accounts
       FASTEMBED_CACHE_PATH: /models
+      HF_HUB_OFFLINE: "${MAINTIDOC_COMPOSE_OFFLINE:-0}"
       OLLAMA_TEXT_MODEL: qwen2.5:0.5b
-      OLLAMA_KEEP_ALIVE: "0"
+      OLLAMA_KEEP_ALIVE: "${MAINTIDOC_COMPOSE_KEEP_ALIVE:-0}"
       OLLAMA_NUM_CTX: "2048"
       MAINTIDOC_LOW_MEMORY: "1"
       OMP_THREAD_LIMIT: "1"

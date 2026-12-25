@@ -15,11 +15,12 @@ from filelock import FileLock
 from qdrant_client import QdrantClient, models as qm
 from qdrant_client.http.exceptions import ApiException
 
-from .corpus import DATA, DOCUMENT, EXTRACTION_VERSION, MANUAL, extract
+from .corpus import DATA, DOCUMENT, EQUIPMENT, EXTRACTION_VERSION, MANUAL, extract
+from .publications import Publications
 
 TEXT = "maintidoc_text"
 FIGURES = "maintidoc_figures"
-EXACT = re.compile(r"\b(?:FIG|AL|INC|DIAG-FC|DISC|PROC-SAN|ALARM-TAB)-\d+\b", re.I)
+EXACT = re.compile(r"\b(?:(?:FIG|AL|INC|DIAG-FC|DISC|PROC-SAN|ALARM-TAB)-\d+|REF-\d{4})\b", re.I)
 STOP_WORDS = set("de des du le la les un une et en est sur pour au aux que quel quelle dans".split())
 QUESTION_WORDS = ("a ce cette comment correspond faire je l d faut qui quels quelles quoi procedure "
                   "peut pouvez signifie sont quel quelle verification verifier")
@@ -81,6 +82,7 @@ class Index:
         self.root.mkdir(parents=True, exist_ok=True)
         self.active = root / "active-index.json"
         self.registry_lock = FileLock(root / "index-writer.lock", timeout=1800)
+        self.publications = Publications.configured()
         self.encoders = encoders or Encoders()
         url = os.getenv("QDRANT_URL")
         self.client = (QdrantClient(url=url, api_key=os.getenv("QDRANT_API_KEY"), timeout=15)
@@ -88,12 +90,17 @@ class Index:
                                                 force_disable_check_same_thread=True))
 
     def documents(self):
+        if self.publications:
+            return self.publications.documents()
         if not self.active.exists():
             return {}
         manifest = json.loads(self.active.read_text(encoding="utf-8"))
         return manifest.get("documents") if "documents" in manifest else {DOCUMENT: manifest}
 
     def _publish(self, documents):
+        if self.publications:
+            self.publications.publish(documents)
+            return
         pending = self.root / f"{uuid4().hex}.json"
         pending.write_text(json.dumps({"schema": 2, "documents": documents}), encoding="utf-8")
         pending.replace(self.active)
@@ -101,7 +108,7 @@ class Index:
     def index(self, pdf=MANUAL, *, document_id=DOCUMENT, revision=None):
         if not re.fullmatch(r"[A-Z][A-Z0-9-]{1,63}", document_id):
             raise ValueError("Identifiant documentaire invalide.")
-        with self.registry_lock:
+        with self.publications.writer() if self.publications else self.registry_lock:
             return self._index(pdf, document_id, revision)
 
     def _index(self, pdf, document_id, revision):
@@ -153,13 +160,21 @@ class Index:
         result = {"generation": generation, "sha256": fingerprint, "revision": rows[0]["revision"],
                   "filename": pdf.name, "extraction": EXTRACTION_VERSION,
                   "encoder": self.encoders.signature, "elements": len(rows),
+                  "equipment_id": rows[0]["equipment_id"],
                   "figures": sum(row["kind"] == "figure" for row in rows)}
+        if self.publications:
+            result["asset_checksums"] = self.publications.upload(assets)
         documents[document_id] = result
         self._publish(documents)
         return result
 
     def _complete(self, manifest):
         snapshot = self.root / "assets" / manifest["generation"] / "source.pdf"
+        if self.publications:
+            try:
+                snapshot = self.publications.materialize(snapshot, manifest["asset_checksums"]["source.pdf"])
+            except (KeyError, OSError, ValueError):
+                return False
         if not snapshot.is_file() or hashlib.sha256(snapshot.read_bytes()).hexdigest() != manifest["sha256"]:
             return False
         scope = qm.Filter(must=[qm.FieldCondition(
@@ -170,13 +185,17 @@ class Index:
                    for collection, expected in counts.items())
 
     def remove(self, document_id):
-        with self.registry_lock:
+        with self.publications.writer() if self.publications else self.registry_lock:
             documents = self.documents()
             if document_id not in documents:
                 return False
             del documents[document_id]
             self._publish(documents)
             return True
+
+    def equipment_scope(self, documents, equipment):
+        return frozenset(doc_id for doc_id, entry in self.documents().items()
+                         if doc_id in documents and entry.get("equipment_id", EQUIPMENT) == equipment)
 
     def scope(self, documents):
         registry = self.documents()
@@ -203,7 +222,7 @@ class Index:
             if offset is None:
                 return result
 
-    def match_figure(self, photo, documents, timings):
+    def match_figure(self, photo, documents, timings, labels=""):
         scope = self.scope(documents)
         if scope is None or not self.client.collection_exists(FIGURES):
             return []
@@ -214,13 +233,46 @@ class Index:
             started = perf_counter()
             hits = self.client.query_points(FIGURES, query=visual, using="visual",
                                             query_filter=scope, limit=1).points
+            references = {f"FIG-{match}" for match in re.findall(r"\bFIG[\s\-–—]*(\d{2,})\b", labels, re.I)}
+            visual_element = hits[0].payload["element_id"] if hits else None
+            label_supported = visual_element in references
+            if len(references) == 1 and visual_element not in references:
+                reference, = references
+                scoped_label = qm.Filter(must=[*scope.must, qm.FieldCondition(
+                    key="element_id", match=qm.MatchValue(value=reference))])
+                exact = self.client.query_points(FIGURES, query=visual, using="visual",
+                                                 query_filter=scoped_label, limit=2).points
+                if len(exact) == 1 and exact[0].score >= .65:
+                    hits = exact
+                    label_supported = True
+            if hits and labels and not label_supported:
+                # Low-resolution labels sometimes lose a digit. Use the other
+                # printed words as a second signal, within the same access scope.
+                words = topic(re.sub(r"\bFIG[\s\-–—]*\d+\b", "", labels, flags=re.I))
+                sparse = lexical(labels)
+                if len(words) >= 2 and sparse.indices:
+                    related = self.client.query_points(FIGURES, query=sparse, using="lexical",
+                                                       query_filter=scope, limit=8).points
+                    if related:
+                        candidates = qm.Filter(must=[*scope.must, qm.HasIdCondition(
+                            has_id=[hit.id for hit in related])])
+                        reranked = self.client.query_points(FIGURES, query=visual, using="visual",
+                                                           query_filter=candidates, limit=8).points
+                        def overlap(hit):
+                            return len(words & topic(hit.payload["text"]))
+
+                        qualified = [hit for hit in reranked if hit.score >= .65
+                                     and overlap(hit) >= 2 and overlap(hit) > overlap(hits[0])]
+                        if qualified:
+                            hits = [max(qualified, key=lambda hit: (overlap(hit), hit.score))]
             timings["visual_qdrant_seconds"] = perf_counter() - started
-            return [{**hit.payload, "visual_match": True, "visual_score": hit.score} for hit in hits]
+            return [{**hit.payload, "visual_match": True, "visual_score": hit.score,
+                     "clip_only_element": visual_element} for hit in hits]
         finally:
             if os.getenv("MAINTIDOC_LOW_MEMORY") == "1":
                 self.encoders.__dict__.pop("image_model", None)
 
-    def search(self, query, photo=None, limit=6, *, documents=(DOCUMENT,), warnings=None, timings=None):
+    def search(self, query, photo=None, limit=6, *, documents=(DOCUMENT,), warnings=None, timings=None, ranker=None):
         scope = self.scope(documents)
         if scope is None or limit < 1:
             return []
@@ -287,7 +339,7 @@ class Index:
                            reverse=True)[:14]
         values = [f'{candidates[key]["heading"]} {candidates[key]["text"]}' for key in shortlist]
         started = perf_counter()
-        scores = dict(zip(shortlist, self.encoders.rank(query, values)))
+        scores = dict(zip(shortlist, (ranker or self.encoders.rank)(query, values)))
         timings["rerank_seconds"] = perf_counter() - started
         ranked = sorted(shortlist, key=lambda key: (exact(key), key in procedures, scores[key], fusion[key]),
                         reverse=True)
@@ -318,7 +370,13 @@ class Index:
         filename = row["image"] if image else "source.pdf"
         if image and not re.fullmatch(r"(?:p\d+-)?FIG-\d+\.png", filename):
             raise PermissionError("Identifiant de figure invalide.")
-        return self.root / "assets" / row["generation"] / filename
+        path = self.root / "assets" / row["generation"] / filename
+        if self.publications:
+            entry = self.documents().get(row["document_id"], {})
+            if entry.get("generation") != row["generation"]:
+                raise PermissionError("Révision remplacée.")
+            return self.publications.materialize(path, entry.get("asset_checksums", {}).get(filename))
+        return path
 
     def image_path(self, row, documents=(DOCUMENT,)):
         return self.source_path(row, documents, image=True)

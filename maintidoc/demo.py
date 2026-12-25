@@ -251,7 +251,7 @@ def jpeg(image):
     return output.getvalue()
 
 
-def photo_profile(index):
+def photo_profile(index, *, prewarm=False):
     manifest = index.documents()[DOCUMENT]
     path = index.root / "assets" / manifest["generation"] / "FIG-02.png"
     photo = normalize_photo(path)
@@ -271,7 +271,7 @@ def photo_profile(index):
         start = time.perf_counter()
         status = "ok"
         try:
-            return ollama(prompt, schema, payload, images)
+            return ollama(prompt, schema, payload, images, max_seconds=110 if prewarm else 60)
         except (httpx.HTTPError, OSError, ValueError) as error:
             status = type(error).__name__
             raise
@@ -299,6 +299,9 @@ def photo_profile(index):
 
     graph = build_workflow(index, None, capture)
     first = probe()
+    if prewarm:
+        return {"image": "SAN-MAN-001 / FIG-02", "purpose": "Offline warmup before a live demonstration",
+                "timeout": 110, "first": first}
     second = probe()
     direct = None
     if direct_payload:
@@ -351,14 +354,18 @@ if __name__ == "__main__":
     parser.add_argument("--manual-only", action="store_true", help="Mesurer uniquement les douze questions")
     profile = parser.add_mutually_exclusive_group()
     profile.add_argument("--photo-profile", action="store_true", help="Mesurer la même photo à deux reprises")
+    profile.add_argument("--photo-prewarm", action="store_true", help="Préparer le modèle pour la démonstration")
     profile.add_argument("--simple-profile", type=int, choices=SIMPLE_CASES,
                          help="Mesurer une première requête simple et sa répétition")
     args = parser.parse_args()
     index = Index()
     try:
-        if args.photo_profile or args.simple_profile:
-            report = photo_profile(index) if args.photo_profile else simple_profile(index, args.simple_profile)
+        if args.photo_profile or args.photo_prewarm or args.simple_profile:
+            report = (simple_profile(index, args.simple_profile) if args.simple_profile
+                      else photo_profile(index, prewarm=args.photo_prewarm))
             args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            if args.photo_prewarm and report["first"]["result"] != "matched":
+                raise SystemExit("Le préchauffage du modèle visuel n’a pas abouti.")
         else:
             run(index, args.output, args.scenarios, args.resume, args.manual_only)
     finally:

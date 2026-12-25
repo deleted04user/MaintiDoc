@@ -1,0 +1,51 @@
+{
+  "host": "Windows + isolated Ubuntu WSL Docker engine",
+  "docker_engine": "29.1.3",
+  "compose": "5.6.0",
+  "docker_desktop_used": false,
+  "clean_images_built": true,
+  "compose_config_validated": true,
+  "postgresql": "16.16",
+  "qdrant": "1.20.0",
+  "minio_source_tag": "RELEASE.2025-10-15T17-29-55Z",
+  "container_dependencies": {
+    "qdrant": "ok",
+    "ollama": "ok",
+    "ocr": "ok",
+    "mcp": "ok"
+  },
+  "storage": {
+    "postgresql_published_documents": 34,
+    "coursework_documents": 33,
+    "minio_cold_cached_pdf_sha256": "9d87436e61a4f02d9f95c9d522329c4a816794b41a611f957f3f681e7dd0e540",
+    "new_cache_verified": true,
+    "shared_qdrant": true
+  },
+  "invalid_revision_rejected": true,
+  "published_fixture_revision": "2.0",
+  "all_five_services_restarted": true,
+  "health_after_restart": {
+    "streamlit": 200,
+    "fastapi": 200
+  },
+  "native_regressions_passed": 19,
+  "vision": {
+    "first_cold_container_seconds": 60.368,
+    "first_cold_outcome": "ReadTimeout",
+    "offline_warmup": {
+      "warmup_seconds": 74.034,
+      "matched": true,
+      "keep_alive": "2m",
+      "model": "qwen3-vl:2b"
+    },
+    "confirmed_browser_seconds_after_warmup": 21.224,
+    "prewarm_cli_verified": {
+      "seconds": 60.914,
+      "result": "matched"
+    }
+  },
+  "browser_before": "coursework-docker-browser-v1.json",
+  "browser_after": "coursework-docker-restart-v1.json",
+  "api_before": "coursework-api-v1.json",
+  "api_after": "coursework-api-restart-v1.json"
+}

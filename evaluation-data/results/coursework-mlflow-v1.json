@@ -1,0 +1,9 @@
+{
+  "run_id": "e280b1efd89f4e3fa0501f5a3bf23c09",
+  "viewer": "http://127.0.0.1:5003/#/experiments/391402612692624657/runs/e280b1efd89f4e3fa0501f5a3bf23c09?workflowType=machine_learning",
+  "passed": 150,
+  "cases": 150,
+  "artifact_sha256": "b4e663cf353bc7a2028b96f567b5fe8105b112c3b6a644b1099f0aad825e6ae8",
+  "artifact_matches": true,
+  "ui_visible": true
+}

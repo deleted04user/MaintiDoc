@@ -1,0 +1,445 @@
+{
+  "method": "Pairwise logistic ranking head on frozen MiniLM cosine and lexical overlap features.",
+  "training_examples": 1000,
+  "validation_examples": 200,
+  "validation_pair_order_accuracy": 0.99,
+  "pair_data_sha256": "3f8fb4ea5fdea2a56d21f1a2a751f49cc8639deb7ad16a0fd3f1c31f5cb887d6",
+  "weights": [
+    1.4853830966168315,
+    1.6565784196837976,
+    2.795097394632283
+  ],
+  "production_reranker": "base_bge",
+  "heldout_docs": [
+    "CLIM-DOC-013",
+    "CLIM-DOC-014",
+    "CLIM-DOC-015",
+    "CLIM-DOC-016",
+    "SAN-DOC-013",
+    "SAN-DOC-014",
+    "SAN-DOC-015",
+    "SAN-DOC-016"
+  ],
+  "heldout_metrics": {
+    "rrf": {
+      "n": 40,
+      "recall5": 0.875,
+      "ndcg5": 0.6043249738025962,
+      "mrr10": 0.53
+    },
+    "base_bge": {
+      "n": 40,
+      "recall5": 1.0,
+      "ndcg5": 0.8411732909393883,
+      "mrr10": 0.7875
+    },
+    "adapted": {
+      "n": 40,
+      "recall5": 0.75,
+      "ndcg5": 0.5473332521130361,
+      "mrr10": 0.5126289682539682
+    }
+  },
+  "cases": [
+    {
+      "case": "C001",
+      "family": "SAN",
+      "gold": "REF-1131",
+      "ranks": {
+        "rrf": 6,
+        "base_bge": 4,
+        "adapted": 4
+      }
+    },
+    {
+      "case": "C002",
+      "family": "SAN",
+      "gold": "REF-1132",
+      "ranks": {
+        "rrf": 4,
+        "base_bge": 1,
+        "adapted": 8
+      }
+    },
+    {
+      "case": "C003",
+      "family": "SAN",
+      "gold": "REF-1133",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 6
+      }
+    },
+    {
+      "case": "C004",
+      "family": "SAN",
+      "gold": "REF-1134",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C005",
+      "family": "SAN",
+      "gold": "REF-1135",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C006",
+      "family": "SAN",
+      "gold": "REF-1141",
+      "ranks": {
+        "rrf": 6,
+        "base_bge": 4,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C007",
+      "family": "SAN",
+      "gold": "REF-1142",
+      "ranks": {
+        "rrf": 14,
+        "base_bge": 2,
+        "adapted": 10
+      }
+    },
+    {
+      "case": "C008",
+      "family": "SAN",
+      "gold": "REF-1143",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 5
+      }
+    },
+    {
+      "case": "C009",
+      "family": "SAN",
+      "gold": "REF-1144",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 2
+      }
+    },
+    {
+      "case": "C010",
+      "family": "SAN",
+      "gold": "REF-1145",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 2
+      }
+    },
+    {
+      "case": "C011",
+      "family": "SAN",
+      "gold": "REF-1151",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 3,
+        "adapted": 4
+      }
+    },
+    {
+      "case": "C012",
+      "family": "SAN",
+      "gold": "REF-1152",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 2,
+        "adapted": 8
+      }
+    },
+    {
+      "case": "C013",
+      "family": "SAN",
+      "gold": "REF-1153",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 5
+      }
+    },
+    {
+      "case": "C014",
+      "family": "SAN",
+      "gold": "REF-1154",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C015",
+      "family": "SAN",
+      "gold": "REF-1155",
+      "ranks": {
+        "rrf": 4,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C016",
+      "family": "SAN",
+      "gold": "REF-1161",
+      "ranks": {
+        "rrf": 6,
+        "base_bge": 3,
+        "adapted": 3
+      }
+    },
+    {
+      "case": "C017",
+      "family": "SAN",
+      "gold": "REF-1162",
+      "ranks": {
+        "rrf": 4,
+        "base_bge": 1,
+        "adapted": 12
+      }
+    },
+    {
+      "case": "C018",
+      "family": "SAN",
+      "gold": "REF-1163",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 4
+      }
+    },
+    {
+      "case": "C019",
+      "family": "SAN",
+      "gold": "REF-1164",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C020",
+      "family": "SAN",
+      "gold": "REF-1165",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C021",
+      "family": "CLIM",
+      "gold": "REF-2131",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 3,
+        "adapted": 3
+      }
+    },
+    {
+      "case": "C022",
+      "family": "CLIM",
+      "gold": "REF-2132",
+      "ranks": {
+        "rrf": 3,
+        "base_bge": 2,
+        "adapted": 8
+      }
+    },
+    {
+      "case": "C023",
+      "family": "CLIM",
+      "gold": "REF-2133",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 4
+      }
+    },
+    {
+      "case": "C024",
+      "family": "CLIM",
+      "gold": "REF-2134",
+      "ranks": {
+        "rrf": 3,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C025",
+      "family": "CLIM",
+      "gold": "REF-2135",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C026",
+      "family": "CLIM",
+      "gold": "REF-2141",
+      "ranks": {
+        "rrf": 5,
+        "base_bge": 3,
+        "adapted": 6
+      }
+    },
+    {
+      "case": "C027",
+      "family": "CLIM",
+      "gold": "REF-2142",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 2,
+        "adapted": 7
+      }
+    },
+    {
+      "case": "C028",
+      "family": "CLIM",
+      "gold": "REF-2143",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 5
+      }
+    },
+    {
+      "case": "C029",
+      "family": "CLIM",
+      "gold": "REF-2144",
+      "ranks": {
+        "rrf": 4,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C030",
+      "family": "CLIM",
+      "gold": "REF-2145",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C031",
+      "family": "CLIM",
+      "gold": "REF-2151",
+      "ranks": {
+        "rrf": 3,
+        "base_bge": 3,
+        "adapted": 4
+      }
+    },
+    {
+      "case": "C032",
+      "family": "CLIM",
+      "gold": "REF-2152",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 2,
+        "adapted": 7
+      }
+    },
+    {
+      "case": "C033",
+      "family": "CLIM",
+      "gold": "REF-2153",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 4
+      }
+    },
+    {
+      "case": "C034",
+      "family": "CLIM",
+      "gold": "REF-2154",
+      "ranks": {
+        "rrf": 4,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C035",
+      "family": "CLIM",
+      "gold": "REF-2155",
+      "ranks": {
+        "rrf": 3,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C036",
+      "family": "CLIM",
+      "gold": "REF-2161",
+      "ranks": {
+        "rrf": 6,
+        "base_bge": 3,
+        "adapted": 3
+      }
+    },
+    {
+      "case": "C037",
+      "family": "CLIM",
+      "gold": "REF-2162",
+      "ranks": {
+        "rrf": 4,
+        "base_bge": 2,
+        "adapted": 9
+      }
+    },
+    {
+      "case": "C038",
+      "family": "CLIM",
+      "gold": "REF-2163",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 5
+      }
+    },
+    {
+      "case": "C039",
+      "family": "CLIM",
+      "gold": "REF-2164",
+      "ranks": {
+        "rrf": 2,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    },
+    {
+      "case": "C040",
+      "family": "CLIM",
+      "gold": "REF-2165",
+      "ranks": {
+        "rrf": 1,
+        "base_bge": 1,
+        "adapted": 1
+      }
+    }
+  ]
+}

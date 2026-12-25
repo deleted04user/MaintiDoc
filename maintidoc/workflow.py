@@ -16,8 +16,9 @@ from PIL import Image
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError
 from qdrant_client.http.exceptions import ApiException
 
-from .corpus import read_ocr, tidy
+from .corpus import EQUIPMENT, FACT_REFERENCE, read_photo_ocr, tidy
 from .permissions import permissions
+from .processing import remaining
 from .retrieval import EXACT, FIGURES, plain_text, topic
 
 
@@ -60,7 +61,7 @@ ANSWER_PROMPT = ChatPromptTemplate.from_messages([
      "Si le volume est indisponible, rappelle l'escalade vers un technicien habilité."),
     ("human", "{payload}"),
 ])
-def ollama(prompt, schema, payload, images=()):
+def ollama(prompt, schema, payload, images=(), *, max_seconds=60):
     messages = [{"role": {"system": "system", "human": "user"}[message.type],
                  "content": message.content}
                 for message in prompt.format_messages(payload=json.dumps(payload, ensure_ascii=False))]
@@ -79,7 +80,7 @@ def ollama(prompt, schema, payload, images=()):
               "options": {"temperature": 0, "num_predict": 24 if schema is VisionMatch else 350 if images else 500,
                           "num_batch": 128,
                           "num_ctx": context}},
-        timeout=60,
+        timeout=remaining(max_seconds),
     )
     response.raise_for_status()
     result = response.json()
@@ -96,10 +97,13 @@ def ollama(prompt, schema, payload, images=()):
 def lookup(index, question, documents, photo):
     """Resolve unambiguous requests directly from scoped document structure."""
     codes = set(EXACT.findall(question.upper()))
+    if codes and len(codes) <= 5 and all(FACT_REFERENCE.fullmatch(code) for code in codes):
+        matches = [index.rows(documents, element_id=code, kind="fact") for code in sorted(codes)]
+        return [rows[0] for rows in matches] if all(len(rows) == 1 for rows in matches) else []
     if len(codes) == 1:
         code, = codes
         rows = index.rows(documents, element_id=code)
-        if len(rows) == 1 and rows[0]["kind"] in {"table", "procedure"}:
+        if len(rows) == 1 and rows[0]["kind"] in {"table", "procedure", "fact"}:
             return rows
     if photo or codes:
         return []
@@ -207,6 +211,7 @@ class State(TypedDict, total=False):
 def build_workflow(index, maintenance, generate=ollama):
     def route(state):
         role, documents = permissions(state["actor"], state.get("role", "technician"))
+        documents = index.equipment_scope(documents, state.get("equipment_id", EQUIPMENT))
         question = state["question"].lower()
         ticket = state.get("ticket_requested", False) or bool(re.search(
             r"(?:^|[.!?]\s*|\bet\s+|\b(?:peux-tu|pouvez-vous|merci de|je veux|je souhaite)\s+)"
@@ -236,7 +241,7 @@ def build_workflow(index, maintenance, generate=ollama):
         if photo:
             ocr_started = perf_counter()
             try:
-                labels = read_ocr(photo, "11")[:500]
+                labels = read_photo_ocr(photo)[:500]
                 if not labels.strip():
                     statuses.append("Aucun texte lisible sur la photo.")
             except (OSError, RuntimeError, ValueError):
@@ -253,8 +258,8 @@ def build_workflow(index, maintenance, generate=ollama):
                 references = set(EXACT.findall(question.upper()))
                 if (photo and index.supports_visual_confirmation and len(references) == 1
                         and next(iter(references)).startswith("FIG-")):
-                    evidence = index.match_figure(photo, documents, timings)
-                else:
+                    evidence = index.match_figure(photo, documents, timings, labels)
+                elif not any(FACT_REFERENCE.fullmatch(code) for code in references):
                     evidence = index.search(tidy(f"{question} {labels}"), photo, documents=documents,
                                             warnings=statuses, timings=timings)
         except ValueError as error:
@@ -449,6 +454,7 @@ def build_workflow(index, maintenance, generate=ollama):
         return {}
 
     def prepare(state):
+        remaining()
         excerpts = state["answer"]["claims"]
         references = "\n".join(
             f'- {claim["statement"]} '
@@ -478,6 +484,7 @@ def build_workflow(index, maintenance, generate=ollama):
 
     def approve(state):
         decision = interrupt({"draft": state["draft"]})
+        remaining()
         if decision is True and not index.current(state.get("evidence", []),
                                                    permissions(state["actor"])[1]):
             raise PermissionError("Les sources du brouillon ont changé. Préparez un nouveau brouillon.")
@@ -485,6 +492,7 @@ def build_workflow(index, maintenance, generate=ollama):
         return {"approved": decision is True}
 
     def create(state):
+        remaining()
         ticket = maintenance.create(state["actor"], state["request_id"], state["draft"])
         return {"ticket": ticket}
 

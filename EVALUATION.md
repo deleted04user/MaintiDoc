@@ -1,5 +1,7 @@
 # MaintiDoc validation
 
+The original 12-question audit and native release evidence are preserved below. The expanded coursework results, deployment and remaining live checks are reported separately. [Coursework extension](COURSEWORK.md)
+
 ## Historical audit at the start of release validation
 
 This section preserves the earlier audit and its original baselines. Release work started on `main` at `4441c9fbbcffb7e12243527cb90998255dbea068` with substantial implementation and evidence already in the working tree. The Windows host had an Intel Core Ultra 5 125H, 16 GB RAM, Python 3.13.14, Tesseract with French and English, and Ollama 0.32.5. The runs used multilingual MiniLM L12 v2, CLIP ViT-B/32 vision, BGE-M3 INT8, Qwen2.5 0.5B for text, and Qwen3-VL 2B for images. The corpus was the supplied fictional SAN manual revision 1.1, with 67 elements including five figures. The restricted synthetic fixture was used separately for document and revision checks.

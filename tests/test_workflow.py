@@ -190,7 +190,7 @@ class MaintiDocTest(unittest.TestCase):
 
         graph = build_workflow(self.index, self.maintenance, unavailable)
         photo = self.index.image_path(self.index.search("FIG-02")[0]).read_bytes()
-        with patch("maintidoc.workflow.read_ocr", side_effect=FileNotFoundError):
+        with patch("maintidoc.workflow.read_photo_ocr", side_effect=FileNotFoundError):
             result = graph.invoke({**self.state("Quel schéma ?"), "photo": photo}, self.config("ocr"))
         self.assertTrue(result["answer"]["clarification"])
         self.assertTrue(any("lecture" in status for status in result["statuses"]))

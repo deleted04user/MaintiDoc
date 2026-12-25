@@ -18,11 +18,16 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.server.fastmcp import FastMCP
 
-from .corpus import DATA, DOCUMENT, EQUIPMENT, MANUAL, ROOT
+from .corpus import CLIMATE_EQUIPMENT, DATA, DOCUMENT, EQUIPMENT, EQUIPMENT_DOCUMENTS, MANUAL, ROOT
 from .permissions import permissions
+from .processing import remaining
 
 server = FastMCP("MaintiDoc — maintenance de démonstration", log_level="WARNING")
 APPROVAL_SECONDS = 900
+CLIMATE_HISTORY = (
+    ("CLIM-INC-01", "2026-10-06", "Capteur Azur", "Ecart de lecture fictif consigne pour revue."),
+    ("CLIM-INC-02", "2026-10-22", "Journal Nacre", "Horodatage controle sur un enregistrement fictif."),
+)
 
 
 class HistoryResult(TypedDict):
@@ -42,7 +47,7 @@ class TicketResult(TypedDict):
 
 
 def check_equipment(equipment_id):
-    if equipment_id != EQUIPMENT:
+    if equipment_id not in EQUIPMENT_DOCUMENTS:
         raise ValueError("Équipement inconnu dans le corpus de démonstration.")
 
 
@@ -94,10 +99,14 @@ def peer():
 
 @server.tool()
 def get_equipment_history(equipment_id: str) -> HistoryResult:
-    """Read the four fictional interventions documented on page 7."""
+    """Read the fictional interventions for the requested equipment family."""
     check_equipment(equipment_id)
-    if DOCUMENT not in peer()[1][1]:
+    if EQUIPMENT_DOCUMENTS[equipment_id] not in peer()[1][1]:
         raise PermissionError("Historique inaccessible.")
+    if equipment_id == CLIMATE_EQUIPMENT:
+        return {"equipment_id": equipment_id, "history": [
+            dict(incident=incident, date=date, asset=asset, observation=observation)
+            for incident, date, asset, observation in CLIMATE_HISTORY]}
     with pymupdf.open(MANUAL) as doc:
         rows = []
         for block in doc[6].get_text("blocks", sort=True):
@@ -112,6 +121,8 @@ def get_open_tickets(equipment_id: str) -> OpenTicketsResult:
     """Read approved tickets in the local demo store."""
     check_equipment(equipment_id)
     _, (_, documents) = peer()
+    if equipment_id == CLIMATE_EQUIPMENT and EQUIPMENT_DOCUMENTS[equipment_id] not in documents:
+        raise PermissionError("Tickets inaccessibles.")
     db = connect()
     try:
         rows = db.execute("""
@@ -122,7 +133,7 @@ def get_open_tickets(equipment_id: str) -> OpenTicketsResult:
                 WHERE required.value NOT IN (SELECT value FROM json_each(?))
             )
             ORDER BY t.created_at DESC, t.rowid DESC LIMIT 20
-        """, (equipment_id, json.dumps([DOCUMENT]), json.dumps(sorted(documents))))
+        """, (equipment_id, json.dumps([EQUIPMENT_DOCUMENTS[equipment_id]]), json.dumps(sorted(documents))))
         return {"equipment_id": equipment_id, "tickets": [dict(row) for row in rows]}
     finally:
         db.close()
@@ -201,7 +212,7 @@ class Maintenance:
             command=sys.executable, args=["-m", "maintidoc.maintenance"], cwd=str(ROOT),
             env=env,
         )
-        async with asyncio.timeout(55):
+        async with asyncio.timeout(remaining(55)):
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=30)) as session:
                     await session.initialize()
@@ -222,6 +233,8 @@ class Maintenance:
 
     def stage(self, actor, request_id, draft, *, documents=(DOCUMENT,)):
         role, allowed = permissions(actor)
+        if draft["equipment_id"] == CLIMATE_EQUIPMENT:
+            documents = set(documents) | {EQUIPMENT_DOCUMENTS[CLIMATE_EQUIPMENT]}
         if role != "technician" or not set(documents) <= allowed:
             raise PermissionError("Brouillons réservés aux techniciens.")
         fingerprint = draft_hash(request_id, **draft)

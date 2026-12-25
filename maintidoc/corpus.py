@@ -7,11 +7,17 @@ from pathlib import Path
 import pymupdf
 from PIL import Image, ImageOps
 
+from .processing import remaining
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(os.getenv("MAINTIDOC_DATA", ROOT / ".maintidoc")).resolve()
 MANUAL = ROOT / "data" / "Manuel_Maintenance_SAN_Projet_Integrateur.pdf"
 DOCUMENT = "SAN-MAN-001"
 EQUIPMENT = "SAN-LAB-2000"
+CLIMATE_DOCUMENT = "CLIM-DOC-001"
+CLIMATE_EQUIPMENT = "CLIM-LAB-1000"
+EQUIPMENT_DOCUMENTS = {EQUIPMENT: DOCUMENT, CLIMATE_EQUIPMENT: CLIMATE_DOCUMENT}
+FACT_REFERENCE = re.compile(r"\bREF-\d{4}\b", re.I)
 EXTRACTION_VERSION = 3
 
 TABLES = {
@@ -31,7 +37,7 @@ def read_ocr(image: bytes, mode: str = "6") -> str:
         result = subprocess.run(
             [os.getenv("TESSERACT", "tesseract"), "stdin", "stdout", "-l",
              os.getenv("OCR_LANG", "fra+eng"), "--psm", mode],
-            input=image, capture_output=True, check=True, timeout=25,
+            input=image, capture_output=True, check=True, timeout=remaining(25),
         )
     except subprocess.CalledProcessError as error:
         detail = error.stderr.decode("utf-8", errors="replace").strip()
@@ -39,6 +45,16 @@ def read_ocr(image: bytes, mode: str = "6") -> str:
     except subprocess.TimeoutExpired as error:
         raise RuntimeError("Le délai de reconnaissance du texte de l’image est dépassé.") from error
     return result.stdout.decode("utf-8").strip()
+
+
+def read_photo_ocr(photo):
+    with Image.open(BytesIO(photo)) as image:
+        if max(image.size) < 760:
+            image = image.resize((image.width * 2, image.height * 2), Image.Resampling.LANCZOS)
+            output = BytesIO()
+            image.save(output, format="PNG")
+            photo = output.getvalue()
+    return read_ocr(photo, "11")
 
 
 def tidy(text: str) -> str:
@@ -70,6 +86,12 @@ def extract(path: Path, assets: Path, ocr=read_ocr, *, document_id=DOCUMENT,
             raise ValueError("La révision doit correspondre à celle de la couverture.")
         revision = printed_revision[1]
         is_san = document_id == DOCUMENT
+        equipment = EQUIPMENT
+        declared = re.search(r"^Equipement documentaire\s*:\s*([A-Z0-9-]+)\s*$", cover, re.M)
+        if declared:
+            equipment = declared[1]
+            if equipment not in EQUIPMENT_DOCUMENTS or (is_san and equipment != EQUIPMENT):
+                raise ValueError("Famille d’équipement documentaire invalide.")
         rows = []
         for page in doc:
             number = page.number + 1
@@ -82,7 +104,7 @@ def extract(path: Path, assets: Path, ocr=read_ocr, *, document_id=DOCUMENT,
 
             def add(element, kind, text, **extra):
                 rows.append(dict(document_id=document_id, revision=revision,
-                                 equipment_id=EQUIPMENT, filename=path.name, page=number,
+                                 equipment_id=equipment, filename=path.name, page=number,
                                  element_id=element, kind=kind, heading=heading,
                                  text=tidy(text), **extra))
 
@@ -151,5 +173,10 @@ def extract(path: Path, assets: Path, ocr=read_ocr, *, document_id=DOCUMENT,
                 paragraphs[-1] += " " + block[4]
                 end = block[3]
             for index, paragraph in enumerate(paragraphs, 1):
-                add(f"P{number}-{index}", "text", paragraph)
+                content = tidy(paragraph)
+                reference = FACT_REFERENCE.match(content)
+                if reference and content[reference.end():].startswith(" : "):
+                    add(reference[0].upper(), "fact", content)
+                else:
+                    add(f"P{number}-{index}", "text", content)
     return rows

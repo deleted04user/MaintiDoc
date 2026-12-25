@@ -8,6 +8,7 @@ import httpx
 from .corpus import EQUIPMENT
 from .maintenance import Maintenance
 from .permissions import accounts
+from .processing import processing_deadline
 from .retrieval import Index
 from .workflow import build_workflow
 
@@ -23,8 +24,9 @@ def reply(update, allowed, graph):
         return None
     thread = uuid4().hex
     try:
-        state = graph.invoke({"question": question, "role": "reader", "actor": f"telegram-{chat_id}/{thread}",
-                              "equipment_id": EQUIPMENT}, {"configurable": {"thread_id": thread}})
+        with processing_deadline():
+            state = graph.invoke({"question": question, "role": "reader", "actor": f"telegram-{chat_id}/{thread}",
+                                  "equipment_id": EQUIPMENT}, {"configurable": {"thread_id": thread}})
         answer = state["answer"]
         lines = list(state.get("statuses", []))
         if state.get("response_note"):

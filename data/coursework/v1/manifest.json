@@ -1,0 +1,1323 @@
+{
+  "version": "maintidoc-coursework-v1",
+  "provenance": "Original pedagogical simulator records and diagrams.",
+  "supplementary_manual": {
+    "document_id": "SAN-MAN-001",
+    "filename": "Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+    "family": "SAN"
+  },
+  "documents": [
+    {
+      "document_id": "SAN-DOC-001",
+      "family": "SAN",
+      "number": 1,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Ardoise",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1011",
+          "label": "Composant",
+          "value": "HBA Azur"
+        },
+        {
+          "element": "REF-1012",
+          "label": "Valeur affichée",
+          "value": "80 %"
+        },
+        {
+          "element": "REF-1013",
+          "label": "Date du constat",
+          "value": "2026-11-03"
+        },
+        {
+          "element": "REF-1014",
+          "label": "Périmètre",
+          "value": "volume Archive"
+        },
+        {
+          "element": "REF-1015",
+          "label": "Suite du constat",
+          "value": "suivi documentaire"
+        }
+      ],
+      "figures": [
+        "FIG-1016",
+        "FIG-1017"
+      ],
+      "filename": "SAN-DOC-001.pdf",
+      "sha256": "fad41c35571d7d62c41f647d088084ed7d15bab9886399bb68b59e7d5254d1f5"
+    },
+    {
+      "document_id": "SAN-DOC-002",
+      "family": "SAN",
+      "number": 2,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Dune",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1021",
+          "label": "Composant",
+          "value": "Port Sable"
+        },
+        {
+          "element": "REF-1022",
+          "label": "Valeur affichée",
+          "value": "72 %"
+        },
+        {
+          "element": "REF-1023",
+          "label": "Date du constat",
+          "value": "2026-11-05"
+        },
+        {
+          "element": "REF-1024",
+          "label": "Périmètre",
+          "value": "volume Atelier"
+        },
+        {
+          "element": "REF-1025",
+          "label": "Suite du constat",
+          "value": "revue du journal"
+        }
+      ],
+      "figures": [
+        "FIG-1026",
+        "FIG-1027"
+      ],
+      "filename": "SAN-DOC-002.pdf",
+      "sha256": "9054ca8e6e00c749ee2e02e787a93d0532fad8723234a2cf13bb5443090bc958"
+    },
+    {
+      "document_id": "SAN-DOC-003",
+      "family": "SAN",
+      "number": 3,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Fjord",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1031",
+          "label": "Composant",
+          "value": "Switch Corail"
+        },
+        {
+          "element": "REF-1032",
+          "label": "Valeur affichée",
+          "value": "66 %"
+        },
+        {
+          "element": "REF-1033",
+          "label": "Date du constat",
+          "value": "2026-11-07"
+        },
+        {
+          "element": "REF-1034",
+          "label": "Périmètre",
+          "value": "volume Essai"
+        },
+        {
+          "element": "REF-1035",
+          "label": "Suite du constat",
+          "value": "lecture de tendance"
+        }
+      ],
+      "figures": [
+        "FIG-1036",
+        "FIG-1037"
+      ],
+      "filename": "SAN-DOC-003.pdf",
+      "sha256": "57e0350062fabdd37dae5248ebd56a1b5a99b432aa41f19449d47d4442fb0fb8"
+    },
+    {
+      "document_id": "SAN-DOC-004",
+      "family": "SAN",
+      "number": 4,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Givre",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1041",
+          "label": "Composant",
+          "value": "HBA Pin"
+        },
+        {
+          "element": "REF-1042",
+          "label": "Valeur affichée",
+          "value": "92 %"
+        },
+        {
+          "element": "REF-1043",
+          "label": "Date du constat",
+          "value": "2026-11-09"
+        },
+        {
+          "element": "REF-1044",
+          "label": "Périmètre",
+          "value": "volume Lierre"
+        },
+        {
+          "element": "REF-1045",
+          "label": "Suite du constat",
+          "value": "preuve complémentaire"
+        }
+      ],
+      "figures": [
+        "FIG-1046",
+        "FIG-1047"
+      ],
+      "filename": "SAN-DOC-004.pdf",
+      "sha256": "fa7f01bb53bb94c978b29b3cc4c5c558d96a13b31dd2cdf55cac4be4edfb2476"
+    },
+    {
+      "document_id": "SAN-DOC-005",
+      "family": "SAN",
+      "number": 5,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Horizon",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1051",
+          "label": "Composant",
+          "value": "Port Lune"
+        },
+        {
+          "element": "REF-1052",
+          "label": "Valeur affichée",
+          "value": "75 %"
+        },
+        {
+          "element": "REF-1053",
+          "label": "Date du constat",
+          "value": "2026-11-11"
+        },
+        {
+          "element": "REF-1054",
+          "label": "Périmètre",
+          "value": "volume Carte"
+        },
+        {
+          "element": "REF-1055",
+          "label": "Suite du constat",
+          "value": "observation différée"
+        }
+      ],
+      "figures": [
+        "FIG-1056",
+        "FIG-1057"
+      ],
+      "filename": "SAN-DOC-005.pdf",
+      "sha256": "c47551a3396bda472c96401f44d163e7202de7c204c9bc8e488e9b984755b1a6"
+    },
+    {
+      "document_id": "SAN-DOC-006",
+      "family": "SAN",
+      "number": 6,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Iris",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1061",
+          "label": "Composant",
+          "value": "Switch Neige"
+        },
+        {
+          "element": "REF-1062",
+          "label": "Valeur affichée",
+          "value": "81 %"
+        },
+        {
+          "element": "REF-1063",
+          "label": "Date du constat",
+          "value": "2026-11-13"
+        },
+        {
+          "element": "REF-1064",
+          "label": "Périmètre",
+          "value": "volume Trame"
+        },
+        {
+          "element": "REF-1065",
+          "label": "Suite du constat",
+          "value": "comparaison du journal"
+        }
+      ],
+      "figures": [
+        "FIG-1066",
+        "FIG-1067"
+      ],
+      "filename": "SAN-DOC-006.pdf",
+      "sha256": "83b65ec991a7017fcf92e461a44c812fc931db62eaf12b818f671fd3eb3a95d2"
+    },
+    {
+      "document_id": "SAN-DOC-007",
+      "family": "SAN",
+      "number": 7,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Jaspe",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1071",
+          "label": "Composant",
+          "value": "HBA Perle"
+        },
+        {
+          "element": "REF-1072",
+          "label": "Valeur affichée",
+          "value": "59 %"
+        },
+        {
+          "element": "REF-1073",
+          "label": "Date du constat",
+          "value": "2026-11-15"
+        },
+        {
+          "element": "REF-1074",
+          "label": "Périmètre",
+          "value": "volume Calcul"
+        },
+        {
+          "element": "REF-1075",
+          "label": "Suite du constat",
+          "value": "revue du périmètre"
+        }
+      ],
+      "figures": [
+        "FIG-1076",
+        "FIG-1077"
+      ],
+      "filename": "SAN-DOC-007.pdf",
+      "sha256": "f78cab22bf1fbc558c98ef8885abf8ebb40b88ec842ae442ee986ce5036dbb75"
+    },
+    {
+      "document_id": "SAN-DOC-008",
+      "family": "SAN",
+      "number": 8,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Lagune",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1081",
+          "label": "Composant",
+          "value": "Port Ambre"
+        },
+        {
+          "element": "REF-1082",
+          "label": "Valeur affichée",
+          "value": "88 %"
+        },
+        {
+          "element": "REF-1083",
+          "label": "Date du constat",
+          "value": "2026-11-17"
+        },
+        {
+          "element": "REF-1084",
+          "label": "Périmètre",
+          "value": "volume Marée"
+        },
+        {
+          "element": "REF-1085",
+          "label": "Suite du constat",
+          "value": "contrôle des références"
+        }
+      ],
+      "figures": [
+        "FIG-1086",
+        "FIG-1087"
+      ],
+      "filename": "SAN-DOC-008.pdf",
+      "sha256": "e37a92a731191d5f3ec37aa4a7fa3212a8058bed4756dfa309387333c11aca37"
+    },
+    {
+      "document_id": "SAN-DOC-009",
+      "family": "SAN",
+      "number": 9,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Mistral",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1091",
+          "label": "Composant",
+          "value": "Switch Cuivre"
+        },
+        {
+          "element": "REF-1092",
+          "label": "Valeur affichée",
+          "value": "69 %"
+        },
+        {
+          "element": "REF-1093",
+          "label": "Date du constat",
+          "value": "2026-11-19"
+        },
+        {
+          "element": "REF-1094",
+          "label": "Périmètre",
+          "value": "volume Registre"
+        },
+        {
+          "element": "REF-1095",
+          "label": "Suite du constat",
+          "value": "note de suivi"
+        }
+      ],
+      "figures": [
+        "FIG-1096",
+        "FIG-1097"
+      ],
+      "filename": "SAN-DOC-009.pdf",
+      "sha256": "c169257710ae9e061b7d3c4e0fd3e94aa8fc5be7ff79cd71791725fd56d806a5"
+    },
+    {
+      "document_id": "SAN-DOC-010",
+      "family": "SAN",
+      "number": 10,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Noroit",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-1101",
+          "label": "Composant",
+          "value": "HBA Indigo"
+        },
+        {
+          "element": "REF-1102",
+          "label": "Valeur affichée",
+          "value": "84 %"
+        },
+        {
+          "element": "REF-1103",
+          "label": "Date du constat",
+          "value": "2026-11-21"
+        },
+        {
+          "element": "REF-1104",
+          "label": "Périmètre",
+          "value": "volume Minuit"
+        },
+        {
+          "element": "REF-1105",
+          "label": "Suite du constat",
+          "value": "preuve à confirmer"
+        }
+      ],
+      "figures": [
+        "FIG-1106",
+        "FIG-1107"
+      ],
+      "filename": "SAN-DOC-010.pdf",
+      "sha256": "e196e83b7e1df70c1d5926c7b6041329b50d134a8c5f5a5f94adab159fd5ca02"
+    },
+    {
+      "document_id": "SAN-DOC-011",
+      "family": "SAN",
+      "number": 11,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Ocre",
+      "split": "validation",
+      "facts": [
+        {
+          "element": "REF-1111",
+          "label": "Composant",
+          "value": "Port Houle"
+        },
+        {
+          "element": "REF-1112",
+          "label": "Valeur affichée",
+          "value": "77 %"
+        },
+        {
+          "element": "REF-1113",
+          "label": "Date du constat",
+          "value": "2026-11-23"
+        },
+        {
+          "element": "REF-1114",
+          "label": "Périmètre",
+          "value": "volume Veille"
+        },
+        {
+          "element": "REF-1115",
+          "label": "Suite du constat",
+          "value": "revue du constat"
+        }
+      ],
+      "figures": [
+        "FIG-1116",
+        "FIG-1117"
+      ],
+      "filename": "SAN-DOC-011.pdf",
+      "sha256": "53c17e83257667e19ea7b9f19d666ff1d6702cec35945143429a93b25d808814"
+    },
+    {
+      "document_id": "SAN-DOC-012",
+      "family": "SAN",
+      "number": 12,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Pollen",
+      "split": "validation",
+      "facts": [
+        {
+          "element": "REF-1121",
+          "label": "Composant",
+          "value": "Switch Mousse"
+        },
+        {
+          "element": "REF-1122",
+          "label": "Valeur affichée",
+          "value": "91 %"
+        },
+        {
+          "element": "REF-1123",
+          "label": "Date du constat",
+          "value": "2026-11-25"
+        },
+        {
+          "element": "REF-1124",
+          "label": "Périmètre",
+          "value": "volume Rayon"
+        },
+        {
+          "element": "REF-1125",
+          "label": "Suite du constat",
+          "value": "historique à consulter"
+        }
+      ],
+      "figures": [
+        "FIG-1126",
+        "FIG-1127"
+      ],
+      "filename": "SAN-DOC-012.pdf",
+      "sha256": "e1ccd14226ee6e9cea1ea5d8ee1cf8a3c9e6eef79b6b5b6757d3a4bb2e95bb1a"
+    },
+    {
+      "document_id": "SAN-DOC-013",
+      "family": "SAN",
+      "number": 13,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Quartz",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-1131",
+          "label": "Composant",
+          "value": "HBA Safran"
+        },
+        {
+          "element": "REF-1132",
+          "label": "Valeur affichée",
+          "value": "61 %"
+        },
+        {
+          "element": "REF-1133",
+          "label": "Date du constat",
+          "value": "2026-11-27"
+        },
+        {
+          "element": "REF-1134",
+          "label": "Périmètre",
+          "value": "volume Traverse"
+        },
+        {
+          "element": "REF-1135",
+          "label": "Suite du constat",
+          "value": "suivi du relevé"
+        }
+      ],
+      "figures": [
+        "FIG-1136",
+        "FIG-1137"
+      ],
+      "filename": "SAN-DOC-013.pdf",
+      "sha256": "ae796ceb0ac8df46067e5a8dbdf086f4606ca0b6e3efe4bda769802221842633"
+    },
+    {
+      "document_id": "SAN-DOC-014",
+      "family": "SAN",
+      "number": 14,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Rivage",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-1141",
+          "label": "Composant",
+          "value": "Port Jade"
+        },
+        {
+          "element": "REF-1142",
+          "label": "Valeur affichée",
+          "value": "73 %"
+        },
+        {
+          "element": "REF-1143",
+          "label": "Date du constat",
+          "value": "2026-11-29"
+        },
+        {
+          "element": "REF-1144",
+          "label": "Périmètre",
+          "value": "volume Sillage"
+        },
+        {
+          "element": "REF-1145",
+          "label": "Suite du constat",
+          "value": "vérification du périmètre"
+        }
+      ],
+      "figures": [
+        "FIG-1146",
+        "FIG-1147"
+      ],
+      "filename": "SAN-DOC-014.pdf",
+      "sha256": "1ab93cc618f64e54b981b177581058a2f29d1f3a62d23fded39ff87b1a59b25b"
+    },
+    {
+      "document_id": "SAN-DOC-015",
+      "family": "SAN",
+      "number": 15,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Silex",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-1151",
+          "label": "Composant",
+          "value": "Switch Cendre"
+        },
+        {
+          "element": "REF-1152",
+          "label": "Valeur affichée",
+          "value": "86 %"
+        },
+        {
+          "element": "REF-1153",
+          "label": "Date du constat",
+          "value": "2026-12-01"
+        },
+        {
+          "element": "REF-1154",
+          "label": "Périmètre",
+          "value": "volume Phare"
+        },
+        {
+          "element": "REF-1155",
+          "label": "Suite du constat",
+          "value": "relecture des preuves"
+        }
+      ],
+      "figures": [
+        "FIG-1156",
+        "FIG-1157"
+      ],
+      "filename": "SAN-DOC-015.pdf",
+      "sha256": "58dfc073753956e58111d7fb920158a36901867aaa09d96e428947eb42f37b77"
+    },
+    {
+      "document_id": "SAN-DOC-016",
+      "family": "SAN",
+      "number": 16,
+      "equipment_id": "SAN-LAB-2000",
+      "name": "Toundra",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-1161",
+          "label": "Composant",
+          "value": "HBA Aube"
+        },
+        {
+          "element": "REF-1162",
+          "label": "Valeur affichée",
+          "value": "64 %"
+        },
+        {
+          "element": "REF-1163",
+          "label": "Date du constat",
+          "value": "2026-12-03"
+        },
+        {
+          "element": "REF-1164",
+          "label": "Périmètre",
+          "value": "volume Carrousel"
+        },
+        {
+          "element": "REF-1165",
+          "label": "Suite du constat",
+          "value": "consignation du relevé"
+        }
+      ],
+      "figures": [
+        "FIG-1166",
+        "FIG-1167"
+      ],
+      "filename": "SAN-DOC-016.pdf",
+      "sha256": "721678ac22abf852136ed3c7778d9626387d79a76dca6e27d075db4e6c508435"
+    },
+    {
+      "document_id": "CLIM-DOC-001",
+      "family": "CLIM",
+      "number": 1,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Orion",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2011",
+          "label": "Composant",
+          "value": "Capteur Azur"
+        },
+        {
+          "element": "REF-2012",
+          "label": "Valeur affichée",
+          "value": "21 °C"
+        },
+        {
+          "element": "REF-2013",
+          "label": "Date du constat",
+          "value": "2026-11-04"
+        },
+        {
+          "element": "REF-2014",
+          "label": "Périmètre",
+          "value": "enceinte Alpha"
+        },
+        {
+          "element": "REF-2015",
+          "label": "Suite du constat",
+          "value": "écart consigné"
+        }
+      ],
+      "figures": [
+        "FIG-2016",
+        "FIG-2017"
+      ],
+      "filename": "CLIM-DOC-001.pdf",
+      "sha256": "e8a5ee3e0fc7d38ac0b52ac7ed03361037c421aaeefef589325b4e6da036d640"
+    },
+    {
+      "document_id": "CLIM-DOC-002",
+      "family": "CLIM",
+      "number": 2,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Lyre",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2021",
+          "label": "Composant",
+          "value": "Sonde Sable"
+        },
+        {
+          "element": "REF-2022",
+          "label": "Valeur affichée",
+          "value": "16 °C"
+        },
+        {
+          "element": "REF-2023",
+          "label": "Date du constat",
+          "value": "2026-11-06"
+        },
+        {
+          "element": "REF-2024",
+          "label": "Périmètre",
+          "value": "enceinte Jade"
+        },
+        {
+          "element": "REF-2025",
+          "label": "Suite du constat",
+          "value": "journal à relire"
+        }
+      ],
+      "figures": [
+        "FIG-2026",
+        "FIG-2027"
+      ],
+      "filename": "CLIM-DOC-002.pdf",
+      "sha256": "a280777007a04ab371736d9d57697917a7c555098c5ea203dc9f88c6a12bc800"
+    },
+    {
+      "document_id": "CLIM-DOC-003",
+      "family": "CLIM",
+      "number": 3,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Vega",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2031",
+          "label": "Composant",
+          "value": "Afficheur Cuivre"
+        },
+        {
+          "element": "REF-2032",
+          "label": "Valeur affichée",
+          "value": "25 °C"
+        },
+        {
+          "element": "REF-2033",
+          "label": "Date du constat",
+          "value": "2026-11-08"
+        },
+        {
+          "element": "REF-2034",
+          "label": "Périmètre",
+          "value": "enceinte Corail"
+        },
+        {
+          "element": "REF-2035",
+          "label": "Suite du constat",
+          "value": "série archivée"
+        }
+      ],
+      "figures": [
+        "FIG-2036",
+        "FIG-2037"
+      ],
+      "filename": "CLIM-DOC-003.pdf",
+      "sha256": "26b6f614296895212fac5f4f8eab68060527666096981366282addc0679c64d4"
+    },
+    {
+      "document_id": "CLIM-DOC-004",
+      "family": "CLIM",
+      "number": 4,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Aster",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2041",
+          "label": "Composant",
+          "value": "Capteur Brume"
+        },
+        {
+          "element": "REF-2042",
+          "label": "Valeur affichée",
+          "value": "18 °C"
+        },
+        {
+          "element": "REF-2043",
+          "label": "Date du constat",
+          "value": "2026-11-10"
+        },
+        {
+          "element": "REF-2044",
+          "label": "Périmètre",
+          "value": "enceinte Delta"
+        },
+        {
+          "element": "REF-2045",
+          "label": "Suite du constat",
+          "value": "mesure à confirmer"
+        }
+      ],
+      "figures": [
+        "FIG-2046",
+        "FIG-2047"
+      ],
+      "filename": "CLIM-DOC-004.pdf",
+      "sha256": "1ea60b9717a2165bae4f3231a7587af67e810c8db0dd0efa2b13b3988c2b05b1"
+    },
+    {
+      "document_id": "CLIM-DOC-005",
+      "family": "CLIM",
+      "number": 5,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Cygne",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2051",
+          "label": "Composant",
+          "value": "Sonde Argent"
+        },
+        {
+          "element": "REF-2052",
+          "label": "Valeur affichée",
+          "value": "29 °C"
+        },
+        {
+          "element": "REF-2053",
+          "label": "Date du constat",
+          "value": "2026-11-12"
+        },
+        {
+          "element": "REF-2054",
+          "label": "Périmètre",
+          "value": "enceinte Écho"
+        },
+        {
+          "element": "REF-2055",
+          "label": "Suite du constat",
+          "value": "contrôle documentaire"
+        }
+      ],
+      "figures": [
+        "FIG-2056",
+        "FIG-2057"
+      ],
+      "filename": "CLIM-DOC-005.pdf",
+      "sha256": "1ee83df0d67b5753bea8b9359556c49900978f06c24f1aaed69570eb2726145f"
+    },
+    {
+      "document_id": "CLIM-DOC-006",
+      "family": "CLIM",
+      "number": 6,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Dahlia",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2061",
+          "label": "Composant",
+          "value": "Afficheur Acajou"
+        },
+        {
+          "element": "REF-2062",
+          "label": "Valeur affichée",
+          "value": "13 °C"
+        },
+        {
+          "element": "REF-2063",
+          "label": "Date du constat",
+          "value": "2026-11-14"
+        },
+        {
+          "element": "REF-2064",
+          "label": "Périmètre",
+          "value": "enceinte Fable"
+        },
+        {
+          "element": "REF-2065",
+          "label": "Suite du constat",
+          "value": "annotation ajoutée"
+        }
+      ],
+      "figures": [
+        "FIG-2066",
+        "FIG-2067"
+      ],
+      "filename": "CLIM-DOC-006.pdf",
+      "sha256": "3190ef7fd614dd481fe4ba3f040a3874137969d8c02981d44b41024e8625a485"
+    },
+    {
+      "document_id": "CLIM-DOC-007",
+      "family": "CLIM",
+      "number": 7,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Érable",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2071",
+          "label": "Composant",
+          "value": "Capteur Nacre"
+        },
+        {
+          "element": "REF-2072",
+          "label": "Valeur affichée",
+          "value": "24 °C"
+        },
+        {
+          "element": "REF-2073",
+          "label": "Date du constat",
+          "value": "2026-11-16"
+        },
+        {
+          "element": "REF-2074",
+          "label": "Périmètre",
+          "value": "enceinte Boréal"
+        },
+        {
+          "element": "REF-2075",
+          "label": "Suite du constat",
+          "value": "observation différée"
+        }
+      ],
+      "figures": [
+        "FIG-2076",
+        "FIG-2077"
+      ],
+      "filename": "CLIM-DOC-007.pdf",
+      "sha256": "0980d16c4dd22d8674f7f2afbd35a9e74e4f2e23ae9fefca599cff0bee1808de"
+    },
+    {
+      "document_id": "CLIM-DOC-008",
+      "family": "CLIM",
+      "number": 8,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Fennec",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2081",
+          "label": "Composant",
+          "value": "Sonde Olive"
+        },
+        {
+          "element": "REF-2082",
+          "label": "Valeur affichée",
+          "value": "27 °C"
+        },
+        {
+          "element": "REF-2083",
+          "label": "Date du constat",
+          "value": "2026-11-18"
+        },
+        {
+          "element": "REF-2084",
+          "label": "Périmètre",
+          "value": "enceinte Forge"
+        },
+        {
+          "element": "REF-2085",
+          "label": "Suite du constat",
+          "value": "preuve à joindre"
+        }
+      ],
+      "figures": [
+        "FIG-2086",
+        "FIG-2087"
+      ],
+      "filename": "CLIM-DOC-008.pdf",
+      "sha256": "b6708bf77ea80bf2078863a15a9dd4bb8e1c3cc08660aae1ceebea8879d220df"
+    },
+    {
+      "document_id": "CLIM-DOC-009",
+      "family": "CLIM",
+      "number": 9,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Galet",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2091",
+          "label": "Composant",
+          "value": "Afficheur Ardoise"
+        },
+        {
+          "element": "REF-2092",
+          "label": "Valeur affichée",
+          "value": "19 °C"
+        },
+        {
+          "element": "REF-2093",
+          "label": "Date du constat",
+          "value": "2026-11-20"
+        },
+        {
+          "element": "REF-2094",
+          "label": "Périmètre",
+          "value": "enceinte Graine"
+        },
+        {
+          "element": "REF-2095",
+          "label": "Suite du constat",
+          "value": "relevé classé"
+        }
+      ],
+      "figures": [
+        "FIG-2096",
+        "FIG-2097"
+      ],
+      "filename": "CLIM-DOC-009.pdf",
+      "sha256": "4c6597663fefe2e554f43fbacf899fd6e56ccfa7a09f517d2452f9b87d903343"
+    },
+    {
+      "document_id": "CLIM-DOC-010",
+      "family": "CLIM",
+      "number": 10,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Hibou",
+      "split": "train",
+      "facts": [
+        {
+          "element": "REF-2101",
+          "label": "Composant",
+          "value": "Capteur Sauge"
+        },
+        {
+          "element": "REF-2102",
+          "label": "Valeur affichée",
+          "value": "22 °C"
+        },
+        {
+          "element": "REF-2103",
+          "label": "Date du constat",
+          "value": "2026-11-22"
+        },
+        {
+          "element": "REF-2104",
+          "label": "Périmètre",
+          "value": "enceinte Indigo"
+        },
+        {
+          "element": "REF-2105",
+          "label": "Suite du constat",
+          "value": "revue du constat"
+        }
+      ],
+      "figures": [
+        "FIG-2106",
+        "FIG-2107"
+      ],
+      "filename": "CLIM-DOC-010.pdf",
+      "sha256": "cf881123aac2e8a077b90006461e5692474c9a98817ed745eb4e1aefb3379149"
+    },
+    {
+      "document_id": "CLIM-DOC-011",
+      "family": "CLIM",
+      "number": 11,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "If",
+      "split": "validation",
+      "facts": [
+        {
+          "element": "REF-2111",
+          "label": "Composant",
+          "value": "Sonde Moka"
+        },
+        {
+          "element": "REF-2112",
+          "label": "Valeur affichée",
+          "value": "15 °C"
+        },
+        {
+          "element": "REF-2113",
+          "label": "Date du constat",
+          "value": "2026-11-24"
+        },
+        {
+          "element": "REF-2114",
+          "label": "Périmètre",
+          "value": "enceinte Halo"
+        },
+        {
+          "element": "REF-2115",
+          "label": "Suite du constat",
+          "value": "copie en attente"
+        }
+      ],
+      "figures": [
+        "FIG-2116",
+        "FIG-2117"
+      ],
+      "filename": "CLIM-DOC-011.pdf",
+      "sha256": "d5d46908b10b10025fe8ad7aed8784d134967ba156ecb1d7f8aa2eafdfa2d6de"
+    },
+    {
+      "document_id": "CLIM-DOC-012",
+      "family": "CLIM",
+      "number": 12,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Jonc",
+      "split": "validation",
+      "facts": [
+        {
+          "element": "REF-2121",
+          "label": "Composant",
+          "value": "Afficheur Neige"
+        },
+        {
+          "element": "REF-2122",
+          "label": "Valeur affichée",
+          "value": "28 °C"
+        },
+        {
+          "element": "REF-2123",
+          "label": "Date du constat",
+          "value": "2026-11-26"
+        },
+        {
+          "element": "REF-2124",
+          "label": "Périmètre",
+          "value": "enceinte Myrte"
+        },
+        {
+          "element": "REF-2125",
+          "label": "Suite du constat",
+          "value": "horodatage contrôlé"
+        }
+      ],
+      "figures": [
+        "FIG-2126",
+        "FIG-2127"
+      ],
+      "filename": "CLIM-DOC-012.pdf",
+      "sha256": "213109825b89318fa76e1fa9b5969ebee52bea23a38b6319ab9825524725062b"
+    },
+    {
+      "document_id": "CLIM-DOC-013",
+      "family": "CLIM",
+      "number": 13,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Koala",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-2131",
+          "label": "Composant",
+          "value": "Capteur Lapis"
+        },
+        {
+          "element": "REF-2132",
+          "label": "Valeur affichée",
+          "value": "17 °C"
+        },
+        {
+          "element": "REF-2133",
+          "label": "Date du constat",
+          "value": "2026-11-28"
+        },
+        {
+          "element": "REF-2134",
+          "label": "Périmètre",
+          "value": "enceinte Lotus"
+        },
+        {
+          "element": "REF-2135",
+          "label": "Suite du constat",
+          "value": "comparaison attendue"
+        }
+      ],
+      "figures": [
+        "FIG-2136",
+        "FIG-2137"
+      ],
+      "filename": "CLIM-DOC-013.pdf",
+      "sha256": "9d87436e61a4f02d9f95c9d522329c4a816794b41a611f957f3f681e7dd0e540"
+    },
+    {
+      "document_id": "CLIM-DOC-014",
+      "family": "CLIM",
+      "number": 14,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Lynx",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-2141",
+          "label": "Composant",
+          "value": "Sonde Rouille"
+        },
+        {
+          "element": "REF-2142",
+          "label": "Valeur affichée",
+          "value": "26 °C"
+        },
+        {
+          "element": "REF-2143",
+          "label": "Date du constat",
+          "value": "2026-11-30"
+        },
+        {
+          "element": "REF-2144",
+          "label": "Périmètre",
+          "value": "enceinte Nénuphar"
+        },
+        {
+          "element": "REF-2145",
+          "label": "Suite du constat",
+          "value": "historique attaché"
+        }
+      ],
+      "figures": [
+        "FIG-2146",
+        "FIG-2147"
+      ],
+      "filename": "CLIM-DOC-014.pdf",
+      "sha256": "076182e32a66b34f6c4ff4b53713a383b110df1d17e279c6d4ad2c4676e12c4c"
+    },
+    {
+      "document_id": "CLIM-DOC-015",
+      "family": "CLIM",
+      "number": 15,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Milan",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-2151",
+          "label": "Composant",
+          "value": "Afficheur Zéphyr"
+        },
+        {
+          "element": "REF-2152",
+          "label": "Valeur affichée",
+          "value": "20 °C"
+        },
+        {
+          "element": "REF-2153",
+          "label": "Date du constat",
+          "value": "2026-12-02"
+        },
+        {
+          "element": "REF-2154",
+          "label": "Périmètre",
+          "value": "enceinte Orme"
+        },
+        {
+          "element": "REF-2155",
+          "label": "Suite du constat",
+          "value": "preuve archivée"
+        }
+      ],
+      "figures": [
+        "FIG-2156",
+        "FIG-2157"
+      ],
+      "filename": "CLIM-DOC-015.pdf",
+      "sha256": "8bf6e238dc77258196bf99e69ff88703d2c32d65ce59498f2847bf4cda6596fe"
+    },
+    {
+      "document_id": "CLIM-DOC-016",
+      "family": "CLIM",
+      "number": 16,
+      "equipment_id": "CLIM-LAB-1000",
+      "name": "Nyx",
+      "split": "test",
+      "facts": [
+        {
+          "element": "REF-2161",
+          "label": "Composant",
+          "value": "Capteur Opale"
+        },
+        {
+          "element": "REF-2162",
+          "label": "Valeur affichée",
+          "value": "23 °C"
+        },
+        {
+          "element": "REF-2163",
+          "label": "Date du constat",
+          "value": "2026-12-04"
+        },
+        {
+          "element": "REF-2164",
+          "label": "Périmètre",
+          "value": "enceinte Prisme"
+        },
+        {
+          "element": "REF-2165",
+          "label": "Suite du constat",
+          "value": "suivi du journal"
+        }
+      ],
+      "figures": [
+        "FIG-2166",
+        "FIG-2167"
+      ],
+      "filename": "CLIM-DOC-016.pdf",
+      "sha256": "02f758bf6c0bc2b23e8084792e6f2bc88b03012736060da8d85853082ec3f6c9"
+    }
+  ]
+}

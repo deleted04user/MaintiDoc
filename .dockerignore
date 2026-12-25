@@ -1,10 +1,15 @@
 *
 !requirements.txt
+!requirements-service.txt
 !app.py
 !ranking-head.json
 !maintidoc/
 !maintidoc/*.py
 !data/
 !data/*.pdf
+!data/coursework/
+!data/coursework/v1/
+!data/coursework/v1/*.pdf
+!data/coursework/v1/manifest.json
 !.streamlit/
 !.streamlit/config.toml
